@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reginald Cano — Developer</title>
+    <title>Reginald Cano - IT, Networking &amp; Development</title>
     
     <!-- DNS Prefetch & Preconnect for faster resource discovery -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -19,14 +19,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Main stylesheet -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261118-ui4">
     <link rel="icon" href="assets/ico.ico" type="image/x-icon">
-    <meta name="description" content="Reginald Cano — Computer Science student and aspiring web developer crafting digital experiences with HTML, CSS, JavaScript, PHP, and more.">
+    <meta name="description" content="Reginald Cano - BS Computer Science student in Maasin City with hands-on networking labs, Cisco Networking Academy certifications, and web development projects. Seeking entry-level IT, technical support, and networking opportunities.">
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Reginald Cano — Developer">
-    <meta property="og:description" content="Computer Science student and aspiring web developer crafting digital experiences with code.">
+    <meta property="og:title" content="Reginald Cano - IT, Networking &amp; Development">
+    <meta property="og:description" content="Computer Science student exploring IT support, networking, and software development through hands-on projects and Cisco Networking Academy training.">
     <meta property="og:image" content="assets/portfolio_profile.jpg">
     <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -34,18 +34,20 @@
     <!-- Fixed Navigation -->
     <nav class="nav">
         <a href="#home" class="nav-logo">RC</a>
-        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
             <span></span>
             <span></span>
             <span></span>
         </button>
-        <div class="nav-links">
+        <div id="primary-navigation" class="nav-links">
             <a href="#work">Work</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#education">Education</a>
             <a href="#contact">Contact</a>
         </div>
-        <a href="assets/Resume.pdf" target="_blank" class="nav-cta">Resume ↗</a>
+        <a href="assets/Resume.pdf?v=20261118" target="_blank" rel="noopener noreferrer" class="nav-cta">Resume &nearr;</a>
     </nav>
 
     <main>
@@ -57,7 +59,11 @@
                 <span class="line">Reginald</span>
                 <span class="line outline">Cano</span>
             </h1>
-            <p class="hero-tagline">Building digital experiences with code.<br>Based in Maasin City, Philippines.</p>
+            <p class="hero-tagline">Exploring IT support, networking, and software development.<br>Based in Maasin City, Southern Leyte, Philippines.</p>
+            <div class="hero-actions">
+                <a href="#work" class="button button-primary">View Projects</a>
+                <a href="assets/Resume.pdf?v=20261118" class="button button-secondary" download="Reginald-Cano-Resume.pdf">Download Resume</a>
+            </div>
         </div>
         <div class="hero-image">
             <!-- LCP element: high priority, no lazy loading -->
@@ -77,38 +83,67 @@
         </div>
         <div class="projects-grid">
             <article class="project-card featured">
-                <div class="project-image">
-                    <img src="assets/student_management_system.png" alt="Student Management System" width="400" height="300" loading="lazy" decoding="async">
+                <div class="project-image capstone-visual">
+                    <button type="button" class="image-preview" aria-label="Enlarge WattWatch energy monitoring dashboard" aria-haspopup="dialog" aria-controls="image-modal">
+                        <img src="assets/wattwatch_dashboard.png" alt="WattWatch dashboard showing appliance power use, electricity costs, monthly budget, and saved appliances" width="1901" height="920" loading="lazy" decoding="async">
+                    </button>
                 </div>
                 <div class="project-info">
-                    <span class="project-year">2025</span>
-                    <h3>Student Management System</h3>
-                    <p>A web-based system for managing student records, built with modern web technologies.</p>
+                    <span class="project-year">Capstone Project</span>
+                    <h3>WattWatch</h3>
+                    <p class="project-role">Smart IoT Energy Monitor</p>
+                    <p>An appliance-level energy monitoring and awareness system that shows real-time electricity use, estimates costs, and helps users track their monthly electricity budget. Includes an energy analysis dashboard and appliance management.</p>
                     <div class="project-tags">
-                        <span>Web App</span>
-                        <span>Full Stack</span>
+                        <span>Next.js</span>
+                        <span>Supabase</span>
+                        <span>IoT</span>
+                        <span>Vercel</span>
                     </div>
-                    <a href="https://github.com/Regiiix/Student-Management-System" target="_blank" class="project-link">View Project →</a>
+                    <a href="https://wattwatch-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">View Live App &rarr;</a>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image network-visual">
+                    <button type="button" class="image-preview" aria-label="Enlarge Cisco Packet Tracer network lab diagram" aria-haspopup="dialog" aria-controls="image-modal">
+                        <img src="assets/cisco_packet_tracer_labs.png" alt="Cisco Packet Tracer network lab with one router, two switches, and six computers" width="602" height="320" loading="lazy" decoding="async">
+                    </button>
+                </div>
+                <div class="project-info">
+                    <span class="project-year">September &ndash; October 2026</span>
+                    <h3>Cisco Packet Tracer Network Labs</h3>
+                    <p class="project-role">Independent Study</p>
+                    <p>Designed small-office networks with multiple routers and switches, VLAN segmentation, and inter-VLAN routing. Planned IP addresses using subnetting, checked connectivity with ping and traceroute, and documented basic device hardening with passwords and port security.</p>
+                    <div class="project-tags">
+                        <span>Networking</span>
+                        <span>VLANs</span>
+                        <span>Subnetting</span>
+                        <span>Port Security</span>
+                    </div>
                 </div>
             </article>
             <article class="project-card">
                 <div class="project-image">
-                    <img src="assets/Interactive-Pomodoro-Zen-Space_.png" alt="Interactive Pomodoro Zen Space" width="400" height="300" loading="lazy" decoding="async">
+                    <button type="button" class="image-preview" aria-label="Enlarge Interactive Pomodoro Zen Space screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                        <img src="assets/Interactive-Pomodoro-Zen-Space_.png" alt="Interactive Pomodoro Zen Space" width="400" height="300" loading="lazy" decoding="async">
+                    </button>
                 </div>
                 <div class="project-info">
                     <span class="project-year">2026</span>
                     <h3>Interactive Pomodoro Zen Space</h3>
-                    <p>Creative tool that generates artistic portraits using text and typography.</p>
+                    <p>A Pomodoro focus timer with focus and break sessions, ambient sounds, and selectable scenes to create a calm study space.</p>
                     <div class="project-tags">
-                        <span>Creative</span>
-                        <span>Python</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
                     </div>
                     <a href="https://regiiix.github.io/Interactive-Pomodoro-Zen-Space/" target="_blank" class="project-link">View Project →</a>
                 </div>
             </article>
             <article class="project-card">
                 <div class="project-image">
-                    <img src="assets/team_software_project.png" alt="Team Software Project" width="400" height="300" loading="lazy" decoding="async">
+                    <button type="button" class="image-preview" aria-label="Enlarge Team Software Project screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                        <img src="assets/team_software_project.png" alt="Team Software Project" width="400" height="300" loading="lazy" decoding="async">
+                    </button>
                 </div>
                 <div class="project-info">
                     <span class="project-year">2024</span>
@@ -132,9 +167,9 @@
         </div>
         <div class="about-grid">
             <div class="about-text">
-                <p class="about-intro">I'm a third-year Computer Science student at Saint Joseph College with a passion for building things that live on the internet.</p>
-                <p>My journey in tech started with curiosity about how websites work, and has evolved into a deep interest in web development, software engineering, and artificial intelligence.</p>
-                <p>When I'm not coding, you'll find me exploring new technologies, participating in academic competitions, or working on creative side projects.</p>
+                <p class="about-intro">I'm Reginald Amolo Cano, a Bachelor of Science in Computer Science student at Saint Joseph College, seeking an entry-level technical or network support role.</p>
+                <p>I combine software development experience with hands-on Cisco Packet Tracer practice and Cisco Networking Academy certifications in hardware, operating systems support, and AI. I enjoy solving problems, learning how systems connect, and building useful applications.</p>
+                <p>Alongside my studies, I've facilitated Java activities for fellow Computer Science students, joined academic and programming competitions, and continued building my skills in customer service, technical support, and data analysis.</p>
             </div>
             <div class="about-stats">
                 <div class="stat">
@@ -143,7 +178,7 @@
                 </div>
                 <div class="stat">
                     <span class="stat-number">3+</span>
-                    <span class="stat-label">Projects Built</span>
+                    <span class="stat-label">Development Projects</span>
                 </div>
                 <div class="stat">
                     <span class="stat-number">3x</span>
@@ -157,86 +192,202 @@
     <section id="skills" class="skills">
         <div class="section-header">
             <span class="section-number">03</span>
-            <h2>Tech Stack</h2>
+            <h2>Skills &amp; Tools</h2>
         </div>
         <div class="skills-grid">
             <div class="skill-category">
-                <h3>Frontend</h3>
+                <h3>Programming &amp; Web</h3>
                 <div class="skill-tags">
                     <span>HTML</span>
                     <span>CSS</span>
                     <span>JavaScript</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Backend</h3>
-                <div class="skill-tags">
+                    <span>Java</span>
                     <span>PHP</span>
+                    <span>SQL</span>
                     <span>MySQL</span>
+                    <span>Python</span>
                 </div>
             </div>
             <div class="skill-category">
-                <h3>Tools & Others</h3>
+                <h3>Networking</h3>
+                <div class="skill-tags">
+                    <span>Cisco Packet Tracer</span>
+                    <span>IP Addressing &amp; Subnetting</span>
+                    <span>VLANs</span>
+                    <span>Inter-VLAN Routing</span>
+                    <span>Basic Router &amp; Switch Configuration</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Technical Support</h3>
+                <div class="skill-tags">
+                    <span>Computer Literacy</span>
+                    <span>Computer Hardware Basics</span>
+                    <span>Operating Systems Support</span>
+                    <span>Equipment Maintenance</span>
+                    <span>Software Installation</span>
+                    <span>Virtualization</span>
+                    <span>Mobile Device Management (MDM)</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>AI &amp; Data Privacy</h3>
+                <div class="skill-tags">
+                    <span>Prompt Engineering</span>
+                    <span>Generative AI</span>
+                    <span>AI Ethics</span>
+                    <span>Data Privacy</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Data &amp; Analysis</h3>
+                <div class="skill-tags">
+                    <span>Linear &amp; Multiple Regression</span>
+                    <span>Data Cleaning</span>
+                    <span>Data Visualization</span>
+                    <span>Pivot Tables</span>
+                    <span>Excel</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Developer Tools &amp; Professional Skills</h3>
                 <div class="skill-tags">
                     <span>Git</span>
-                    <span>Excel</span>
-                    <span>Python</span>
-                    <span>Data Analysis</span>
+                    <span>GitHub</span>
+                    <span>XAMPP</span>
+                    <span>phpMyAdmin</span>
+                    <span>Microsoft Word</span>
+                    <span>Microsoft PowerPoint</span>
+                    <span>Customer Service</span>
+                    <span>Problem Solving</span>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Certifications</h2>
+        </div>
+        <div class="credentials-grid">
+            <article class="detail-card">
+                <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
+                <h3>Introduction to Modern AI</h3>
+                <p class="detail-organization">Cisco Networking Academy</p>
+            </article>
+            <article class="detail-card">
+                <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
+                <h3>Prompt Like an Engineer</h3>
+                <p class="detail-organization">Cisco Networking Academy</p>
+            </article>
+            <article class="detail-card">
+                <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
+                <h3>Operating Systems Support</h3>
+                <p class="detail-organization">Cisco Networking Academy</p>
+            </article>
+            <article class="detail-card">
+                <p class="detail-date"><time datetime="2026-09">September 2026</time></p>
+                <h3>Computer Hardware Basics</h3>
+                <p class="detail-organization">Cisco Networking Academy</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+            <article class="detail-card">
+                <p class="detail-date">2023 &ndash; Present</p>
+                <h3>Bachelor of Science in Computer Science</h3>
+                <p class="detail-organization">Saint Joseph College &middot; Maasin City, Southern Leyte</p>
+                <ul class="detail-list">
+                    <li>Consistent Dean's Lister.</li>
+                    <li>CCS Quiz Champion, CCS Days (2025).</li>
+                    <li>Relevant coursework: Database Management (SQL/phpMyAdmin), Operating Systems, and Software Engineering.</li>
+                </ul>
+            </article>
+            <article class="detail-card">
+                <p class="detail-date">2021 &ndash; 2023</p>
+                <h3>Senior High School Diploma</h3>
+                <p class="detail-organization">Saint Joseph College &ndash; Senior High School Department &middot; Maasin City, Southern Leyte</p>
+                <ul class="detail-list">
+                    <li>Consistent Honor Student.</li>
+                    <li>Best Research Presenter (2023).</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="leadership">
+        <div class="section-header">
+            <span class="section-number">06</span>
+            <h2>Leadership &amp; Activities</h2>
+        </div>
+        <div class="activities-grid">
+            <article class="detail-card">
+                <p class="detail-date">2024 &ndash; 2026</p>
+                <h3>Java Facilitator</h3>
+                <p class="detail-organization">Saint Joseph College CCS Department</p>
+                <p>Assigned as a Java facilitator for second- to fourth-year Computer Science students during the department's CCS Days.</p>
+            </article>
+            <article class="detail-card">
+                <p class="detail-date">2024 &middot; Collaborative Developer</p>
+                <h3>Departmental Programming Challenge Champion</h3>
+                <p class="detail-organization">CCS Department</p>
+                <p>Worked with a team to win a competitive Java programming challenge, optimizing algorithmic logic to solve technical problems under strict time constraints.</p>
+            </article>
+            <article class="detail-card">
+                <p class="detail-date">School Representative</p>
+                <h3>Interschool MTAP Competitions</h3>
+                <p>Selected to represent my school in mathematics competitions against regional student bodies.</p>
+            </article>
         </div>
     </section>
 
     <!-- Achievements Section -->
     <section id="achievements" class="achievements">
         <div class="section-header">
-            <span class="section-number">04</span>
+            <span class="section-number">07</span>
             <h2>Recognition</h2>
         </div>
-        <div class="achievements-marquee">
-            <div class="marquee-track">
-                <div class="achievement-item">
-                    <img src="assets/CCSQUIZCHAMPION.jpg" alt="CCS Quiz Champion" width="300" height="200" loading="lazy" decoding="async">
-                    <span>CCS Quiz Champion</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/DeansListerPhoto(1stYear-FirstSemester).jpg" alt="Dean's Lister" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Dean's Lister — 1st Year First Semester</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/DeansListerPhoto(1stYear-SecondSemester).jpg" alt="Dean's Lister" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Dean's Lister — 1st Year Second Semester</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/DeansListerPhoto(SecondYear-SecondSemester).jpg" alt="Dean's Lister" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Dean's Lister — 2nd Year Second Semester</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/BestinResearchPresenter.jpg" alt="Best in Research Presenter" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Best in Research Presenter (SHS)</span>
-                </div>
-                <!-- Duplicate for seamless loop -->
-                <div class="achievement-item">
-                    <img src="assets/CCSQUIZCHAMPION.jpg" alt="CCS Quiz Champion" width="300" height="200" loading="lazy" decoding="async">
-                    <span>CCS Quiz Champion</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/DeansListerPhoto(1stYear-FirstSemester).jpg" alt="Dean's Lister" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Dean's Lister — 1st Year First Semester</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/DeansListerPhoto(1stYear-SecondSemester).jpg" alt="Dean's Lister" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Dean's Lister — 1st Year Second Semester</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/DeansListerPhoto(SecondYear-SecondSemester).jpg" alt="Dean's Lister" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Dean's Lister — 2nd Year Second Semester</span>
-                </div>
-                <div class="achievement-item">
-                    <img src="assets/BestinResearchPresenter.jpg" alt="Best in Research Presenter" width="300" height="200" loading="lazy" decoding="async">
-                    <span>Best in Research Presenter (SHS)</span>
-                </div>
-            </div>
+        <div class="achievements-grid">
+            <figure class="achievement-item">
+                <button type="button" class="image-preview" aria-label="Enlarge CCS Quiz Champion (2025)" aria-haspopup="dialog" aria-controls="image-modal">
+                    <img src="assets/CCSQUIZCHAMPION.jpg" alt="CCS Quiz Champion award" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <figcaption>CCS Quiz Champion (2025)</figcaption>
+            </figure>
+            <figure class="achievement-item">
+                <button type="button" class="image-preview" aria-label="Enlarge Dean&#x27;s Lister - 1st Year First Semester" aria-haspopup="dialog" aria-controls="image-modal">
+                    <img src="assets/DeansListerPhoto(1stYear-FirstSemester).jpg" alt="Dean&#x27;s Lister award for first year, first semester" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <figcaption>Dean&#x27;s Lister - 1st Year First Semester</figcaption>
+            </figure>
+            <figure class="achievement-item">
+                <button type="button" class="image-preview" aria-label="Enlarge Dean&#x27;s Lister - 1st Year Second Semester" aria-haspopup="dialog" aria-controls="image-modal">
+                    <img src="assets/DeansListerPhoto(1stYear-SecondSemester).jpg" alt="Dean&#x27;s Lister award for first year, second semester" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <figcaption>Dean&#x27;s Lister - 1st Year Second Semester</figcaption>
+            </figure>
+            <figure class="achievement-item">
+                <button type="button" class="image-preview" aria-label="Enlarge Dean&#x27;s Lister - 2nd Year Second Semester" aria-haspopup="dialog" aria-controls="image-modal">
+                    <img src="assets/DeansListerPhoto(SecondYear-SecondSemester).jpg" alt="Dean&#x27;s Lister award for second year, second semester" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <figcaption>Dean&#x27;s Lister - 2nd Year Second Semester</figcaption>
+            </figure>
+            <figure class="achievement-item">
+                <button type="button" class="image-preview" aria-label="Enlarge Best Research Presenter (2023)" aria-haspopup="dialog" aria-controls="image-modal">
+                    <img src="assets/BestinResearchPresenter.jpg" alt="Best Research Presenter award" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <figcaption>Best Research Presenter (2023)</figcaption>
+            </figure>
         </div>
     </section>
 
@@ -249,7 +400,7 @@
             <div class="contact-links">
                 <a href="https://github.com/Regiiix" target="_blank">GitHub</a>
                 <a href="https://www.facebook.com/reginald224/" target="_blank">Facebook</a>
-                <a href="assets/Resume.pdf" target="_blank">Resume</a>
+                <a href="assets/Resume.pdf?v=20261118" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
         </div>
     </section>
@@ -263,16 +414,20 @@
         </div>
     </footer>
 
-    <!-- Image Modal -->
-    <div id="image-modal" class="modal" aria-hidden="true">
-        <div class="modal-overlay" data-close></div>
+    <!-- Image preview dialog -->
+    <dialog id="image-modal" class="modal" aria-labelledby="image-modal-title">
         <div class="modal-content">
-            <button class="modal-close" data-close>×</button>
-            <img id="lightbox-img" src="" alt="">
+            <h2 id="image-modal-title" class="sr-only">Image preview</h2>
+            <button type="button" class="modal-close" aria-label="Close image preview" autofocus>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+            </button>
+            <img id="lightbox-img" alt="" hidden>
         </div>
-    </div>
+    </dialog>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=20261118-ui2" defer></script>
 
     <!-- Back to Top Button -->
     <button class="back-to-top" aria-label="Back to top">

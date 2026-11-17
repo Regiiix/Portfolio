@@ -1,17 +1,17 @@
 // Service Worker for Portfolio - Efficient Cache Lifetimes
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.4.2';
 const STATIC_CACHE = `portfolio-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `portfolio-dynamic-${CACHE_VERSION}`;
 
 // Assets to precache for faster LCP
 const PRECACHE_ASSETS = [
-    '/',
-    '/index.html',
-    '/css/styles.css',
-    '/js/main.js',
-    '/assets/portfolio_profile.jpg',
-    '/assets/ico.ico'
-];
+    './',
+    './index.html',
+    './css/styles.css?v=20261118-ui4',
+    './js/main.js?v=20261118-ui2',
+    './assets/portfolio_profile.jpg',
+    './assets/ico.ico'
+].map((path) => new URL(path, self.registration.scope).href);
 
 // Install event - precache critical assets
 self.addEventListener('install', (event) => {

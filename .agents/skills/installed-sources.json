@@ -1,0 +1,72 @@
+{
+  "installedAt": "2026-11-18",
+  "scope": "project",
+  "skills": [
+    {
+      "skill": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "revision": "d41d9860b0094dcb68030657da63461212835aaa",
+      "sourcePath": ".agents/skills/impeccable"
+    },
+    {
+      "skill": "ui-ux-pro-max",
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "e59ff376a41f7ca47b7541ad5c116495cbade3ee",
+      "sourcePath": ".claude/skills/ui-ux-pro-max"
+    },
+    {
+      "skill": "baseline-ui",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/baseline-ui"
+    },
+    {
+      "skill": "component-canvas",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/component-canvas"
+    },
+    {
+      "skill": "create-canvas",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/create-canvas"
+    },
+    {
+      "skill": "create-design-md",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/create-design-md"
+    },
+    {
+      "skill": "fixing-accessibility",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/fixing-accessibility"
+    },
+    {
+      "skill": "fixing-metadata",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/fixing-metadata"
+    },
+    {
+      "skill": "fixing-motion-performance",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/fixing-motion-performance"
+    },
+    {
+      "skill": "improve-ui",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/improve-ui"
+    },
+    {
+      "skill": "ui-skills-root",
+      "repository": "https://github.com/ibelick/ui-skills",
+      "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
+      "sourcePath": "skills/ui-skills-root"
+    }
+  ]
+}
