@@ -1,5 +1,6 @@
 {
   "installedAt": "2026-11-18",
+  "updatedAt": "2026-12-02",
   "scope": "project",
   "skills": [
     {
@@ -67,6 +68,90 @@
       "repository": "https://github.com/ibelick/ui-skills",
       "revision": "65cc0edb4f64fe8bfe7e9c59466074de25bece76",
       "sourcePath": "skills/ui-skills-root"
+    },
+    {
+      "skill": "frontend-design",
+      "repository": "https://github.com/anthropics/skills",
+      "revision": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "sourcePath": "skills/frontend-design"
+    },
+    {
+      "skill": "pd-portfolio-review",
+      "repository": "https://github.com/leonardobetti/pd-portfolio-review",
+      "revision": "d07dfea212c9be8d8324401af9edbcfd855c9a66",
+      "sourcePath": "skills/pd-portfolio-review"
+    },
+    {
+      "skill": "emil-design-eng",
+      "repository": "https://github.com/emilkowalski/skills",
+      "revision": "cbf285494554afb6fcf8cf8f6be15c47a404e784",
+      "sourcePath": "skills/emil-design-eng"
+    },
+    {
+      "skill": "animate",
+      "repository": "https://github.com/emilkowalski/skills",
+      "revision": "cbf285494554afb6fcf8cf8f6be15c47a404e784",
+      "sourcePath": "skills/animate"
+    },
+    {
+      "skill": "review-animations",
+      "repository": "https://github.com/emilkowalski/skills",
+      "revision": "cbf285494554afb6fcf8cf8f6be15c47a404e784",
+      "sourcePath": "skills/review-animations"
+    },
+    {
+      "skill": "fix-layout-shift",
+      "repository": "https://github.com/emilkowalski/skills",
+      "revision": "cbf285494554afb6fcf8cf8f6be15c47a404e784",
+      "sourcePath": "skills/fix-layout-shift"
+    },
+    {
+      "skill": "better-interface",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-interface"
+    },
+    {
+      "skill": "better-ui",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-ui"
+    },
+    {
+      "skill": "better-typography",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-typography"
+    },
+    {
+      "skill": "better-colors",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-colors"
+    },
+    {
+      "skill": "better-layout",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-layout"
+    },
+    {
+      "skill": "better-motion",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-motion"
+    },
+    {
+      "skill": "better-accessibility",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-accessibility"
+    },
+    {
+      "skill": "better-writing",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourcePath": "skills/better-writing"
     }
   ]
 }

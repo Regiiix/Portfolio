@@ -15,6 +15,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // A closed mobile panel is also hidden from keyboard and assistive technology.
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
+const navBackdrop = document.querySelector('.nav-backdrop');
 
 if (navToggle && navLinks) {
     const setMenuOpen = (requestedOpen, restoreFocus = false) => {
@@ -23,6 +24,7 @@ if (navToggle && navLinks) {
         navToggle.setAttribute('aria-expanded', String(open));
         navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         navLinks.classList.toggle('open', open);
+        navBackdrop?.classList.toggle('open', open);
         navLinks.inert = mobileNavigation.matches && !open;
 
         if (mobileNavigation.matches) {
@@ -41,6 +43,7 @@ if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
         setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
     });
+    navBackdrop?.addEventListener('click', () => setMenuOpen(false));
     navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => setMenuOpen(false));
     });
@@ -83,7 +86,7 @@ sections.forEach(section => activeSectionObserver.observe(section));
 
 // Keep the hero readable immediately; use only the existing scroll reveals.
 const revealElements = document.querySelectorAll(
-    '.section-header, .project-card, .about-text, .about-stats, .contact-content, .skill-category, .detail-card'
+    '.section-header, .subsection-title, .project-card, .about-text, .about-stats, .contact-content, .skill-category, .detail-card, .achievement-item'
 );
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -92,7 +95,7 @@ const revealObserver = new IntersectionObserver(entries => {
             revealObserver.unobserve(entry.target);
         }
     });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+}, { threshold: 0.01, rootMargin: '0px' });
 
 if (!motionPreference.matches) {
     revealElements.forEach(element => {
@@ -101,46 +104,10 @@ if (!motionPreference.matches) {
     });
 }
 
-// Reduced motion keeps every counter at its final, readable value.
-const statValues = new Map(
-    [...document.querySelectorAll('.stat-number')].map(element => [element, element.textContent])
-);
-const statTimers = new Map();
-const statsObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        statsObserver.unobserve(entry.target);
-        if (motionPreference.matches) return;
-
-        const element = entry.target;
-        const finalText = statValues.get(element);
-        const match = finalText.match(/\d+/);
-        if (!match) return;
-        const target = Number(match[0]);
-        const suffix = finalText.replace(/\d+/, '');
-        const startedAt = performance.now();
-        const timer = window.setInterval(() => {
-            const progress = Math.min((performance.now() - startedAt) / 1200, 1);
-            element.textContent = Math.floor(target * progress) + suffix;
-            if (progress === 1) {
-                clearInterval(timer);
-                statTimers.delete(element);
-                element.textContent = finalText;
-            }
-        }, 40);
-        statTimers.set(element, timer);
-    });
-}, { threshold: 0.5 });
-
-if (!motionPreference.matches) statValues.forEach((value, element) => statsObserver.observe(element));
 motionPreference.addEventListener('change', event => {
     if (!event.matches) return;
     revealObserver.disconnect();
     revealElements.forEach(element => element.classList.add('visible'));
-    statsObserver.disconnect();
-    statTimers.forEach(timer => clearInterval(timer));
-    statTimers.clear();
-    statValues.forEach((value, element) => { element.textContent = value; });
 });
 
 // Native modal dialogs provide keyboard containment and screen-reader semantics.
@@ -149,33 +116,55 @@ const modalImage = document.getElementById('lightbox-img');
 const modalTitle = document.getElementById('image-modal-title');
 const modalClose = imageDialog?.querySelector('.modal-close');
 let imageTrigger = null;
-let previousBodyOverflow = '';
 
 if (imageDialog && modalImage && modalTitle && modalClose) {
+    const openPreviewModal = (previewButton, triggerElement = previewButton) => {
+        const image = previewButton.querySelector('img');
+        if (!image) return;
+        imageTrigger = triggerElement;
+        modalImage.src = image.currentSrc || image.src;
+        modalImage.alt = image.alt;
+        modalImage.hidden = false;
+        const caption = previewButton.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
+        modalTitle.textContent = caption || image.alt || 'Image preview';
+        imageDialog.showModal();
+        modalClose.focus({ preventScroll: true });
+    };
+
     document.querySelectorAll('.image-preview').forEach(button => {
+        button.addEventListener('click', () => openPreviewModal(button));
+    });
+
+    document.querySelectorAll('[data-open-preview]').forEach(button => {
         button.addEventListener('click', () => {
-            const image = button.querySelector('img');
-            if (!image) return;
-            imageTrigger = button;
-            modalImage.src = image.currentSrc || image.src;
-            modalImage.alt = image.alt;
-            modalImage.hidden = false;
-            modalTitle.textContent = image.alt || 'Image preview';
-            previousBodyOverflow = document.body.style.overflow;
-            document.body.style.overflow = 'hidden';
-            imageDialog.showModal();
-            modalClose.focus({ preventScroll: true });
+            const targetPreview = document.getElementById(button.getAttribute('data-open-preview'));
+            if (targetPreview) openPreviewModal(targetPreview, button);
         });
     });
 
     modalClose.addEventListener('click', () => imageDialog.close());
-    imageDialog.addEventListener('click', event => {
-        if (event.target === imageDialog) imageDialog.close();
-    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (event, dialog) => {
+            const rect = dialog.getBoundingClientRect();
+            return event.clientX < rect.left || event.clientX > rect.right ||
+                   event.clientY < rect.top || event.clientY > rect.bottom;
+        };
+        let pressedOutside = false;
+        imageDialog.addEventListener('pointerdown', event => {
+            pressedOutside = isOutsideDialog(event, imageDialog);
+        });
+        imageDialog.addEventListener('pointerup', event => {
+            if (pressedOutside && isOutsideDialog(event, imageDialog)) {
+                imageDialog.close();
+            }
+            pressedOutside = false;
+        });
+    }
+
     imageDialog.addEventListener('close', () => {
         modalImage.hidden = true;
         modalImage.removeAttribute('src');
-        document.body.style.overflow = previousBodyOverflow;
         imageTrigger?.focus({ preventScroll: true });
         imageTrigger = null;
     });
@@ -188,5 +177,77 @@ if (backToTop) {
     updateBackToTop();
     backToTop.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
+    });
+}
+
+// Accessible copy button using Invoker Commands with progressive fallback.
+const copyTimers = new WeakMap();
+let lastCopyMessage = '';
+
+function legacyCopy(text) {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement('textarea'), { value: text });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try {
+        return document.execCommand('copy');
+    } finally {
+        field.remove();
+        previousFocus?.focus({ preventScroll: true });
+    }
+}
+
+function reportCopyState(button, ok) {
+    const tip = button.nextElementSibling;
+    const label = button.querySelector('.copy-label');
+    clearTimeout(copyTimers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+
+    let message = ok ? 'Copied' : 'Copy failed';
+    if (message === lastCopyMessage) message += '\u00A0';
+    lastCopyMessage = message;
+
+    if (tip) tip.textContent = '';
+    if (label) label.textContent = ok ? 'Copied' : 'Copy Email';
+    void button.offsetWidth;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    if (tip) requestAnimationFrame(() => { tip.textContent = message; });
+
+    copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        if (label) label.textContent = 'Copy Email';
+        if (tip) tip.textContent = '';
+    }, 2000));
+}
+
+async function copyTargetText(button, target) {
+    const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+    if (!text) return;
+    try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+        await navigator.clipboard.writeText(text);
+        reportCopyState(button, true);
+    } catch {
+        reportCopyState(button, legacyCopy(text));
+    }
+}
+
+document.addEventListener('command', event => {
+    if (event.command === '--copy' && event.source && event.target) {
+        copyTargetText(event.source, event.target);
+    }
+}, true);
+
+if (!('CommandEvent' in window)) {
+    document.addEventListener('click', event => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if (target) copyTargetText(button, target);
     });
 }

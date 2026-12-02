@@ -1,5 +1,5 @@
 // Service Worker for Portfolio - Efficient Cache Lifetimes
-const CACHE_VERSION = 'v1.4.2';
+const CACHE_VERSION = 'v1.6.0';
 const STATIC_CACHE = `portfolio-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `portfolio-dynamic-${CACHE_VERSION}`;
 
@@ -7,8 +7,9 @@ const DYNAMIC_CACHE = `portfolio-dynamic-${CACHE_VERSION}`;
 const PRECACHE_ASSETS = [
     './',
     './index.html',
-    './css/styles.css?v=20261118-ui4',
-    './js/main.js?v=20261118-ui2',
+    './css/styles.css?v=20261202-ui6',
+    './js/main.js?v=20261202-ui6',
+    './assets/portfolio_profile.webp',
     './assets/portfolio_profile.jpg',
     './assets/ico.ico'
 ].map((path) => new URL(path, self.registration.scope).href);
