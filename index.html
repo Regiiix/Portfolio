@@ -20,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Main stylesheet -->
-    <link rel="stylesheet" href="css/styles.css?v=20261202-ui6">
+    <link rel="stylesheet" href="css/styles.css?v=20261203-ui7">
     <link rel="icon" href="assets/ico.ico" type="image/x-icon">
     <meta name="description" content="Reginald Cano - PhilNITS IP Passer and BS Computer Science student in Maasin City with Cisco Networking Academy certifications, Packet Tracer labs, and web &amp; IoT projects.">
     
@@ -149,18 +149,18 @@
                         <h3>WattWatch</h3>
                         <p class="project-role">Smart IoT Energy Monitor</p>
                         <p>An appliance-level energy monitoring and awareness system that shows real-time electricity use, estimates costs, and helps users track their monthly electricity budget. Includes an energy analysis dashboard and appliance management.</p>
-                        <div class="project-tags">
-                            <span>Next.js</span>
-                            <span>Supabase</span>
-                            <span>IoT</span>
-                            <span>Vercel</span>
-                        </div>
+                        <ul class="project-tags" role="list">
+                            <li>Next.js</li>
+                            <li>Supabase</li>
+                            <li>IoT</li>
+                            <li>Vercel</li>
+                        </ul>
                         <div class="project-links">
                             <a href="https://www.wattwatch.live/" target="_blank" rel="noopener noreferrer" class="project-link">View Live App <span class="arrow" aria-hidden="true">&rarr;</span></a>
                         </div>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-row">
                     <div class="project-image network-visual">
                         <button type="button" id="packet-tracer-preview" class="image-preview" aria-label="Enlarge Cisco Packet Tracer network lab diagram" aria-haspopup="dialog" aria-controls="image-modal">
                             <picture>
@@ -175,18 +175,18 @@
                         <h3>Cisco Packet Tracer Network Labs</h3>
                         <p class="project-role">Independent Study</p>
                         <p>Designed small-office networks with multiple routers and switches, VLAN segmentation, and inter-VLAN routing. Planned IP addresses using subnetting, checked connectivity with ping and traceroute, and documented basic device hardening with passwords and port security.</p>
-                        <div class="project-tags">
-                            <span>Networking</span>
-                            <span>VLANs</span>
-                            <span>Subnetting</span>
-                            <span>Port Security</span>
-                        </div>
+                        <ul class="project-tags" role="list">
+                            <li>Networking</li>
+                            <li>VLANs</li>
+                            <li>Subnetting</li>
+                            <li>Port Security</li>
+                        </ul>
                         <div class="project-links">
                             <button type="button" class="project-link project-link-btn" data-open-preview="packet-tracer-preview">Inspect Topology Diagram <span class="arrow" aria-hidden="true">&rarr;</span></button>
                         </div>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-row">
                     <div class="project-image widescreen-visual">
                         <button type="button" class="image-preview" aria-label="Enlarge Interactive Pomodoro Zen Space screenshot" aria-haspopup="dialog" aria-controls="image-modal">
                             <picture>
@@ -200,40 +200,42 @@
                         <span class="project-year">2026</span>
                         <h3>Interactive Pomodoro Zen Space</h3>
                         <p>A Pomodoro focus timer with focus and break sessions, ambient sounds, and selectable scenes to create a calm study space.</p>
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
+                        <ul class="project-tags" role="list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
                         <div class="project-links">
                             <a href="https://pomodoro-space.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
                             <a href="https://github.com/Regiiix/Interactive-Pomodoro-Zen-Space" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
                         </div>
                     </div>
                 </article>
-                <article class="project-card">
-                    <div class="project-image">
-                        <button type="button" class="image-preview" aria-label="Enlarge CollabProject academic dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                <article class="project-row">
+                    <div class="project-image clearspend-visual">
+                        <button type="button" class="image-preview" aria-label="Enlarge ClearSpend personal finance dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
                             <picture>
-                                <source srcset="assets/team_software_project.webp" type="image/webp">
-                                <img src="assets/team_software_project.png" alt="CollabProject academic dashboard showing enrolled students, retention rate, average GPA, and navigation for Student, Course, Grades, and Finance" width="1226" height="928" loading="lazy" decoding="async">
+                                <source srcset="assets/clearspend_dashboard.webp" type="image/webp">
+                                <img src="assets/clearspend_dashboard.png" alt="ClearSpend dashboard showing monthly money out, money in, net worth, cash wallet balance, recent activity, and spending insights" width="1024" height="498" loading="lazy" decoding="async">
                             </picture>
                             <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
                         </button>
                     </div>
                     <div class="project-info">
-                        <span class="project-year">2024</span>
-                        <h3>CollabProject</h3>
-                        <p class="project-role">Collaborative Academic Dashboard</p>
-                        <p>A collaborative student and course administration dashboard tracking active enrollments, retention rate, average GPA, and registered students, built with a team to practice modular feature workflows.</p>
-                        <div class="project-tags">
-                            <span>TypeScript</span>
-                            <span>Dashboard</span>
-                            <span>Team Workflow</span>
-                        </div>
+                        <span class="project-year">2026</span>
+                        <h3>ClearSpend</h3>
+                        <p class="project-role">Personal Finance &amp; Budget Tracker</p>
+                        <p>A personal finance and budgeting web app built around HCI principles and WCAG 2.1 AA accessibility, featuring live net worth, cashflow tracking, multi-account wallets, monthly budget caps, privacy mode, and local backup export.</p>
+                        <ul class="project-tags" role="list">
+                            <li>Next.js</li>
+                            <li>React</li>
+                            <li>Recharts</li>
+                            <li>Zod</li>
+                            <li>Vercel</li>
+                        </ul>
                         <div class="project-links">
-                            <a href="https://fbasa.github.io/soft-eng" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                            <a href="https://github.com/fbasa/soft-eng" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                            <a href="https://clearspend-ph.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                            <a href="https://github.com/Regiiix/ClearSpend" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
                         </div>
                     </div>
                 </article>
@@ -279,73 +281,75 @@
                 <span class="section-number">03</span>
                 <h2>Skills &amp; Tools</h2>
             </div>
-            <div class="skills-grid">
-                <div class="skill-category">
+            <div class="skills-ledger">
+                <div class="skill-row">
                     <h3>Programming &amp; Web</h3>
-                    <div class="skill-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Java</span>
-                        <span>PHP</span>
-                        <span>SQL</span>
-                        <span>MySQL</span>
-                        <span>Python</span>
-                    </div>
+                    <ul class="skill-list" role="list">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>Next.js</li>
+                        <li>Java</li>
+                        <li>PHP</li>
+                        <li>SQL</li>
+                        <li>MySQL</li>
+                        <li>Supabase</li>
+                        <li>Python</li>
+                    </ul>
                 </div>
-                <div class="skill-category">
+                <div class="skill-row">
                     <h3>Networking</h3>
-                    <div class="skill-tags">
-                        <span>Cisco Packet Tracer</span>
-                        <span>IP Addressing &amp; Subnetting</span>
-                        <span>VLANs</span>
-                        <span>Inter-VLAN Routing</span>
-                        <span>Basic Router &amp; Switch Configuration</span>
-                    </div>
+                    <ul class="skill-list" role="list">
+                        <li>Cisco Packet Tracer</li>
+                        <li>IP Addressing &amp; Subnetting</li>
+                        <li>VLANs</li>
+                        <li>Inter-VLAN Routing</li>
+                        <li>Basic Router &amp; Switch Configuration</li>
+                    </ul>
                 </div>
-                <div class="skill-category">
+                <div class="skill-row">
                     <h3>Technical Support</h3>
-                    <div class="skill-tags">
-                        <span>Computer Literacy</span>
-                        <span>Computer Hardware Basics</span>
-                        <span>Operating Systems Support</span>
-                        <span>Equipment Maintenance</span>
-                        <span>Software Installation</span>
-                        <span>Virtualization</span>
-                        <span>Mobile Device Management (MDM)</span>
-                    </div>
+                    <ul class="skill-list" role="list">
+                        <li>Computer Literacy</li>
+                        <li>Computer Hardware Basics</li>
+                        <li>Operating Systems Support</li>
+                        <li>Equipment Maintenance</li>
+                        <li>Software Installation</li>
+                        <li>Virtualization</li>
+                        <li>Mobile Device Management (MDM)</li>
+                    </ul>
                 </div>
-                <div class="skill-category">
+                <div class="skill-row">
                     <h3>AI &amp; Data Privacy</h3>
-                    <div class="skill-tags">
-                        <span>Prompt Engineering</span>
-                        <span>Generative AI</span>
-                        <span>AI Ethics</span>
-                        <span>Data Privacy</span>
-                    </div>
+                    <ul class="skill-list" role="list">
+                        <li>Prompt Engineering</li>
+                        <li>Generative AI</li>
+                        <li>AI Ethics</li>
+                        <li>Data Privacy</li>
+                    </ul>
                 </div>
-                <div class="skill-category">
+                <div class="skill-row">
                     <h3>Data &amp; Analysis</h3>
-                    <div class="skill-tags">
-                        <span>Linear &amp; Multiple Regression</span>
-                        <span>Data Cleaning</span>
-                        <span>Data Visualization</span>
-                        <span>Pivot Tables</span>
-                        <span>Excel</span>
-                    </div>
+                    <ul class="skill-list" role="list">
+                        <li>Linear &amp; Multiple Regression</li>
+                        <li>Data Cleaning</li>
+                        <li>Data Visualization</li>
+                        <li>Pivot Tables</li>
+                        <li>Excel</li>
+                    </ul>
                 </div>
-                <div class="skill-category">
-                    <h3>Developer Tools &amp; Professional Skills</h3>
-                    <div class="skill-tags">
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>XAMPP</span>
-                        <span>phpMyAdmin</span>
-                        <span>Microsoft Word</span>
-                        <span>Microsoft PowerPoint</span>
-                        <span>Customer Service</span>
-                        <span>Problem Solving</span>
-                    </div>
+                <div class="skill-row">
+                    <h3>Developer Tools &amp; Professional</h3>
+                    <ul class="skill-list" role="list">
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>XAMPP</li>
+                        <li>phpMyAdmin</li>
+                        <li>Microsoft Word</li>
+                        <li>Microsoft PowerPoint</li>
+                        <li>Customer Service</li>
+                        <li>Problem Solving</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -360,41 +364,49 @@
             </div>
             <div class="subsection-block">
                 <h3 class="subsection-title">Certifications</h3>
-                <div class="credentials-grid">
-                    <article class="detail-card featured-credential">
-                        <div class="credential-meta">
-                            <span class="featured-badge">National Certification</span>
-                            <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
+                <ul class="credentials-ledger" role="list">
+                    <li class="credential-row featured-credential">
+                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                        <div class="credential-name">
+                            <h4>PhilNITS IP Passer</h4>
+                            <span class="featured-badge">National</span>
                         </div>
-                        <h4>PhilNITS IP Passer</h4>
-                        <p class="detail-organization">Philippine National IT Standards Foundation</p>
-                    </article>
-                    <article class="detail-card">
-                        <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
-                        <h4>Introduction to Modern AI</h4>
-                        <p class="detail-organization">Cisco Networking Academy</p>
-                    </article>
-                    <article class="detail-card">
-                        <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
-                        <h4>Prompt Like an Engineer</h4>
-                        <p class="detail-organization">Cisco Networking Academy</p>
-                    </article>
-                    <article class="detail-card">
-                        <p class="detail-date"><time datetime="2026-10">October 2026</time></p>
-                        <h4>Operating Systems Support</h4>
-                        <p class="detail-organization">Cisco Networking Academy</p>
-                    </article>
-                    <article class="detail-card">
-                        <p class="detail-date"><time datetime="2026-09">September 2026</time></p>
-                        <h4>Computer Hardware Basics</h4>
-                        <p class="detail-organization">Cisco Networking Academy</p>
-                    </article>
-                </div>
+                        <p class="credential-org">Philippine National IT Standards Foundation</p>
+                    </li>
+                    <li class="credential-row">
+                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                        <div class="credential-name">
+                            <h4>Introduction to Modern AI</h4>
+                        </div>
+                        <p class="credential-org">Cisco Networking Academy</p>
+                    </li>
+                    <li class="credential-row">
+                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                        <div class="credential-name">
+                            <h4>Prompt Like an Engineer</h4>
+                        </div>
+                        <p class="credential-org">Cisco Networking Academy</p>
+                    </li>
+                    <li class="credential-row">
+                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                        <div class="credential-name">
+                            <h4>Operating Systems Support</h4>
+                        </div>
+                        <p class="credential-org">Cisco Networking Academy</p>
+                    </li>
+                    <li class="credential-row">
+                        <p class="credential-date"><time datetime="2026-09">Sep 2026</time></p>
+                        <div class="credential-name">
+                            <h4>Computer Hardware Basics</h4>
+                        </div>
+                        <p class="credential-org">Cisco Networking Academy</p>
+                    </li>
+                </ul>
             </div>
             <div id="education" class="subsection-block">
                 <h3 class="subsection-title">Education</h3>
-                <div class="education-grid">
-                    <article class="detail-card">
+                <ol class="timeline" role="list">
+                    <li class="timeline-item current">
                         <p class="detail-date">2023 &ndash; Expected Apr 2027</p>
                         <h4>Bachelor of Science in Computer Science</h4>
                         <p class="detail-organization">Saint Joseph College &middot; Maasin City, Southern Leyte</p>
@@ -403,8 +415,8 @@
                             <li>CCS Quiz Champion, CCS Days (2025).</li>
                             <li>Relevant coursework: Database Management (SQL/phpMyAdmin), Operating Systems, and Software Engineering.</li>
                         </ul>
-                    </article>
-                    <article class="detail-card">
+                    </li>
+                    <li class="timeline-item">
                         <p class="detail-date">2021 &ndash; 2023</p>
                         <h4>Senior High School Diploma</h4>
                         <p class="detail-organization">Saint Joseph College &ndash; Senior High School Department &middot; Maasin City, Southern Leyte</p>
@@ -412,8 +424,8 @@
                             <li>Consistent Honor Student.</li>
                             <li>Best Research Presenter (2023).</li>
                         </ul>
-                    </article>
-                </div>
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
@@ -428,19 +440,19 @@
             <div class="subsection-block">
                 <h3 class="subsection-title">Leadership &amp; Activities</h3>
                 <div class="activities-grid">
-                    <article class="detail-card">
+                    <article class="activity-item">
                         <p class="detail-date">2024 &ndash; 2026</p>
                         <h4>Java Facilitator</h4>
                         <p class="detail-organization">Saint Joseph College CCS Department</p>
                         <p>Assigned as a Java facilitator for second- to fourth-year Computer Science students during the department's CCS Days.</p>
                     </article>
-                    <article class="detail-card">
+                    <article class="activity-item">
                         <p class="detail-date">2024 &middot; Collaborative Developer</p>
                         <h4>Departmental Programming Challenge Champion</h4>
                         <p class="detail-organization">CCS Department</p>
                         <p>Worked with a team to win a competitive Java programming challenge, optimizing algorithmic logic to solve technical problems under strict time constraints.</p>
                     </article>
-                    <article class="detail-card">
+                    <article class="activity-item">
                         <p class="detail-date">School Representative</p>
                         <h4>Interschool MTAP Competitions</h4>
                         <p>Selected to represent my school in mathematics competitions against regional student bodies.</p>
@@ -555,7 +567,7 @@
         </figure>
     </dialog>
 
-    <script src="js/main.js?v=20261202-ui6" defer></script>
+    <script src="js/main.js?v=20261203-ui7" defer></script>
 
     <!-- Back to Top Button -->
     <button type="button" class="back-to-top" aria-label="Back to top">

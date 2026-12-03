@@ -86,7 +86,7 @@ sections.forEach(section => activeSectionObserver.observe(section));
 
 // Keep the hero readable immediately; use only the existing scroll reveals.
 const revealElements = document.querySelectorAll(
-    '.section-header, .subsection-title, .project-card, .about-text, .about-stats, .contact-content, .skill-category, .detail-card, .achievement-item'
+    '.section-header, .subsection-title, .project-card, .project-row, .about-text, .about-stats, .contact-content, .skill-row, .credential-row, .timeline-item, .activity-item, .achievement-item'
 );
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
