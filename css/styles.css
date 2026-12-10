@@ -635,6 +635,10 @@ section {
     aspect-ratio: 1024 / 498;
 }
 
+.project-image.autoclip-visual img {
+    aspect-ratio: 1024 / 494;
+}
+
 .project-tags {
     list-style: none;
     display: flex;

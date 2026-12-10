@@ -20,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Main stylesheet & Icons -->
-    <link rel="stylesheet" href="css/styles.css?v=20261210-ui9">
+    <link rel="stylesheet" href="css/styles.css?v=20261210-ui10">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="assets/ico.ico" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -170,6 +170,35 @@
                     </div>
                 </article>
                 <article class="project-row">
+                    <div class="project-image autoclip-visual">
+                        <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge AutoClip Studio ready clips dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                            <picture>
+                                <source srcset="assets/autoclip_studio.webp" type="image/webp">
+                                <img src="assets/autoclip_studio.jpg" alt="AutoClip Studio dashboard showing GPU NVENC status, Ready Clips filters, and four scored 1080x1920 vertical video clips with QC Pass badges" width="1024" height="494" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                        </button>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-year">December 2026</span>
+                        <h3>AutoClip Studio</h3>
+                        <p class="project-role">Creator &amp; Developer &middot; Local-First Video Clipping Studio</p>
+                        <p>Built an open-source, local-first vertical video clipping studio powered by Faster-Whisper, FFmpeg, and automatic GPU/CPU encoder detection (NVENC, AMF, QSV, VideoToolbox, x264). Ranks highlights with Gemini 2.5 Flash or local Ollama/heuristic fallbacks, reframes 9:16 active speakers with MediaPipe, burns animated ASS subtitles, and runs 6 automated QC checks through a React and Tailwind broadcast workspace.</p>
+                        <ul class="project-tags" role="list">
+                            <li>Python</li>
+                            <li>React</li>
+                            <li>Tailwind CSS</li>
+                            <li>FFmpeg</li>
+                            <li>Faster-Whisper</li>
+                            <li>MediaPipe</li>
+                            <li>SQLite</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/Regiiix/local-video-clipper" target="_blank" rel="noopener noreferrer" class="project-link">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-row">
                     <div class="project-image network-visual">
                         <button type="button" id="packet-tracer-preview" class="image-preview" data-gallery="projects" aria-label="Enlarge Cisco Packet Tracer network lab diagram" aria-haspopup="dialog" aria-controls="image-modal">
                             <picture>
@@ -269,7 +298,7 @@
                     </div>
                     <div class="about-stats">
                         <div class="stat">
-                            <span class="stat-number">4</span>
+                            <span class="stat-number">5</span>
                             <span class="stat-label">Projects &amp; Network Labs</span>
                         </div>
                         <div class="stat">
@@ -678,7 +707,7 @@
         </div>
     </dialog>
 
-    <script src="js/main.js?v=20261210-ui9" defer></script>
+    <script src="js/main.js?v=20261210-ui10" defer></script>
 
     <!-- Back to Top Button -->
     <button type="button" class="back-to-top" aria-label="Back to top">
