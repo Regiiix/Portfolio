@@ -1,5 +1,5 @@
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const mobileNavigation = window.matchMedia('(max-width: 768px)');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 // Keep the service worker scoped to this portfolio, including GitHub Pages.
 if ('serviceWorker' in navigator) {
@@ -12,66 +12,188 @@ if ('serviceWorker' in navigator) {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// A closed mobile panel is also hidden from keyboard and assistive technology.
-const navToggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelector('.nav-links');
-const navBackdrop = document.querySelector('.nav-backdrop');
-
-if (navToggle && navLinks) {
-    const setMenuOpen = (requestedOpen, restoreFocus = false) => {
-        const open = mobileNavigation.matches && requestedOpen;
-        const focusWasInMenu = navLinks.contains(document.activeElement);
-        navToggle.setAttribute('aria-expanded', String(open));
-        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        navLinks.classList.toggle('open', open);
-        navBackdrop?.classList.toggle('open', open);
-        navLinks.inert = mobileNavigation.matches && !open;
-
-        if (mobileNavigation.matches) {
-            navLinks.setAttribute('aria-hidden', String(!open));
-        } else {
-            navLinks.removeAttribute('aria-hidden');
-        }
-
-        if (restoreFocus || (mobileNavigation.matches && !open && focusWasInMenu)) {
-            navToggle.focus({ preventScroll: true });
-        }
-        if (open) navLinks.querySelector('a')?.focus({ preventScroll: true });
+// Live Maasin City (Asia/Manila) clock in top utility bar.
+const localClock = document.getElementById('local-clock');
+if (localClock) {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Manila',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+    const updateClock = () => {
+        localClock.textContent = `Maasin City, PH · ${formatter.format(new Date())} PHT`;
     };
-
-    setMenuOpen(false);
-    navToggle.addEventListener('click', () => {
-        setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
-    });
-    navBackdrop?.addEventListener('click', () => setMenuOpen(false));
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => setMenuOpen(false));
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-            setMenuOpen(false, true);
-        }
-    });
-    document.addEventListener('pointerdown', event => {
-        if (navToggle.getAttribute('aria-expanded') === 'true' &&
-            !navLinks.contains(event.target) && !navToggle.contains(event.target)) {
-            setMenuOpen(false);
-        }
-    });
-    document.addEventListener('focusin', event => {
-        if (navToggle.getAttribute('aria-expanded') === 'true' &&
-            !navLinks.contains(event.target) && event.target !== navToggle) {
-            setMenuOpen(false);
-        }
-    });
-    mobileNavigation.addEventListener('change', () => setMenuOpen(false));
+    updateClock();
+    setInterval(updateClock, 30000);
 }
 
-// Highlight the section currently being read.
-const navItems = document.querySelectorAll('.nav-links a');
-const sections = document.querySelectorAll('section[id]');
-const setActiveNavSection = (sectionId) => {
-    navItems.forEach(link => {
+// Live Network-Pulse Canvas in Hero (pauses off-screen or when tab hidden).
+const signalCanvas = document.getElementById('signal-canvas');
+const heroSection = document.getElementById('home');
+if (signalCanvas && heroSection) {
+    const ctx = signalCanvas.getContext('2d');
+    if (ctx) {
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let animationFrame = 0;
+        let isVisible = true;
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        const nodeCount = 26;
+        const nodes = Array.from({ length: nodeCount }, (_, i) => ({
+            x: ((i * 73) % 100) / 100,
+            y: ((i * 41 + 17) % 100) / 100,
+            vx: ((i % 2 === 0 ? 1 : -1) * (0.00018 + (i % 5) * 0.00004)),
+            vy: ((i % 3 === 0 ? -1 : 1) * (0.00014 + (i % 4) * 0.00004))
+        }));
+
+        const packets = Array.from({ length: 6 }, (_, i) => ({
+            edgeOffset: i,
+            progress: (i * 0.17) % 1,
+            speed: 0.0045 + (i % 3) * 0.0014
+        }));
+
+        const resizeCanvas = () => {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = heroSection.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+            signalCanvas.width = Math.max(1, Math.floor(width * dpr));
+            signalCanvas.height = Math.max(1, Math.floor(height * dpr));
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        const renderSignalFrame = (animate) => {
+            if (!width || !height) return;
+            ctx.clearRect(0, 0, width, height);
+
+            if (animate) {
+                for (const node of nodes) {
+                    node.x += node.vx;
+                    node.y += node.vy;
+                    if (node.x < 0.04 || node.x > 0.96) node.vx *= -1;
+                    if (node.y < 0.08 || node.y > 0.92) node.vy *= -1;
+                }
+            }
+
+            const linkDist = Math.min(width, height) * 0.34;
+            const edges = [];
+
+            for (let i = 0; i < nodes.length; i++) {
+                const ax = nodes[i].x * width;
+                const ay = nodes[i].y * height;
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const bx = nodes[j].x * width;
+                    const by = nodes[j].y * height;
+                    const dist = Math.hypot(bx - ax, by - ay);
+                    if (dist < linkDist) {
+                        edges.push([ax, ay, bx, by, dist]);
+                        const alpha = (1 - dist / linkDist) * 0.2;
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(ax, ay);
+                        ctx.lineTo(bx, by);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            if (edges.length > 0 && animate) {
+                for (const packet of packets) {
+                    packet.progress = (packet.progress + packet.speed) % 1;
+                    const edge = edges[(packet.edgeOffset * 3) % edges.length];
+                    const px = edge[0] + (edge[2] - edge[0]) * packet.progress;
+                    const py = edge[1] + (edge[3] - edge[1]) * packet.progress;
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.72)';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (const node of nodes) {
+                const nx = node.x * width;
+                const ny = node.y * height;
+                const d = pointer.active ? Math.hypot(pointer.x - nx, pointer.y - ny) : 9999;
+                const near = d < 160;
+                ctx.fillStyle = near ? 'rgba(56, 189, 248, 0.7)' : 'rgba(148, 163, 184, 0.32)';
+                ctx.beginPath();
+                ctx.arc(nx, ny, near ? 2.4 : 1.6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        };
+
+        const loop = () => {
+            if (!isVisible || document.hidden || motionPreference.matches) {
+                animationFrame = 0;
+                return;
+            }
+            renderSignalFrame(true);
+            animationFrame = requestAnimationFrame(loop);
+        };
+
+        const startOrDrawOnce = () => {
+            cancelAnimationFrame(animationFrame);
+            if (motionPreference.matches) {
+                renderSignalFrame(false);
+            } else if (isVisible && !document.hidden) {
+                animationFrame = requestAnimationFrame(loop);
+            }
+        };
+
+        resizeCanvas();
+        startOrDrawOnce();
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            if (motionPreference.matches) renderSignalFrame(false);
+        }, { passive: true });
+
+        if (finePointer.matches) {
+            heroSection.addEventListener('pointermove', event => {
+                const rect = heroSection.getBoundingClientRect();
+                pointer.x = event.clientX - rect.left;
+                pointer.y = event.clientY - rect.top;
+                pointer.active = true;
+            }, { passive: true });
+            heroSection.addEventListener('pointerleave', () => {
+                pointer.active = false;
+            });
+        }
+
+        const heroObserver = new IntersectionObserver(entries => {
+            isVisible = Boolean(entries[0]?.isIntersecting);
+            startOrDrawOnce();
+        }, { threshold: 0.05 });
+        heroObserver.observe(heroSection);
+
+        document.addEventListener('visibilitychange', startOrDrawOnce);
+        motionPreference.addEventListener('change', startOrDrawOnce);
+    }
+}
+
+// Subtle 3D tilt on hero portrait for fine pointers.
+const portraitFrame = document.querySelector('.hero-portrait-frame');
+if (portraitFrame && finePointer.matches && !motionPreference.matches) {
+    portraitFrame.addEventListener('pointermove', event => {
+        if (motionPreference.matches) return;
+        const rect = portraitFrame.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        portraitFrame.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+    });
+    portraitFrame.addEventListener('pointerleave', () => {
+        portraitFrame.style.transform = '';
+    });
+}
+
+// Floating dock active section scroll-spy + bottom fallback.
+const dockLinks = document.querySelectorAll('.floating-dock .dock-link');
+const sections = document.querySelectorAll('main section[id]');
+const setActiveDockSection = (sectionId) => {
+    dockLinks.forEach(link => {
         const active = link.getAttribute('href') === '#' + sectionId;
         link.classList.toggle('active', active);
         if (active) link.setAttribute('aria-current', 'location');
@@ -82,55 +204,201 @@ const setActiveNavSection = (sectionId) => {
 const activeSectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            setActiveNavSection(entry.target.id);
+            setActiveDockSection(entry.target.id);
         }
     });
-}, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
+}, { rootMargin: '-90px 0px -55% 0px', threshold: 0 });
 sections.forEach(section => activeSectionObserver.observe(section));
 
-// Ensure Contact activates cleanly when scrolled to the bottom on tall viewports.
 const lastSection = sections[sections.length - 1];
 if (lastSection) {
-    let scrollEdgeTicking = false;
+    let ticking = false;
     window.addEventListener('scroll', () => {
-        if (scrollEdgeTicking) return;
-        scrollEdgeTicking = true;
+        if (ticking) return;
+        ticking = true;
         requestAnimationFrame(() => {
-            scrollEdgeTicking = false;
+            ticking = false;
             if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
-                setActiveNavSection(lastSection.id);
+                setActiveDockSection(lastSection.id);
             }
         });
     }, { passive: true });
 }
 
-// Keep the hero readable immediately; use only the existing scroll reveals.
-const revealElements = document.querySelectorAll(
-    '.section-header, .subsection-title, .project-card, .project-row, .about-text, .about-stats, .contact-content, .skill-row, .credential-row, .timeline-item, .activity-item, .achievement-item'
-);
-const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.01, rootMargin: '0px' });
+// Domain Filter Toolbar in Selected Work.
+const filterButtons = document.querySelectorAll('.filter-chip[data-filter]');
+const stackDeck = document.querySelector('.stack-deck');
+const stackPlates = document.querySelectorAll('.stack-plate[data-domains]');
+const filterStatus = document.getElementById('work-filter-status');
 
-if (!motionPreference.matches) {
-    revealElements.forEach(element => {
-        element.classList.add('fade-in');
-        revealObserver.observe(element);
+if (filterButtons.length && stackPlates.length) {
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter || 'all';
+            filterButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
+
+            let visibleIndex = 0;
+            stackPlates.forEach(plate => {
+                const domains = (plate.dataset.domains || '').split(/\s+/);
+                const matches = filter === 'all' || domains.includes(filter);
+                plate.hidden = !matches;
+                if (matches) {
+                    plate.style.setProperty('--plate-index', String(visibleIndex));
+                    visibleIndex++;
+                }
+            });
+
+            stackDeck?.classList.toggle('is-filtered', filter !== 'all');
+
+            if (filterStatus) {
+                const label = filter === 'all' ? 'all' : button.textContent.trim();
+                filterStatus.textContent = filter === 'all'
+                    ? `Showing all ${visibleIndex} engineering projects and network labs`
+                    : `Showing ${visibleIndex} project${visibleIndex === 1 ? '' : 's'} matching ${label}`;
+            }
+        });
     });
 }
 
-motionPreference.addEventListener('change', event => {
-    if (!event.matches) return;
-    revealObserver.disconnect();
-    revealElements.forEach(element => element.classList.add('visible'));
-});
+// Instant Ctrl+K / Cmd+K Command Palette (zero-latency keyboard feel).
+const cmdDialog = document.getElementById('command-palette');
+const cmdInput = document.getElementById('cmd-input');
+const cmdResults = document.getElementById('cmd-results');
 
-// Native modal dialogs provide keyboard containment and screen-reader semantics.
+const commands = [
+    { group: 'Projects', label: 'WattWatch (IoT Energy Monitor)', sub: 'Jump to #work', action: () => scrollToTarget('#work') },
+    { group: 'Projects', label: 'WattWatch Case Study', sub: 'Open Case Study', action: () => document.getElementById('wattwatch-case-study')?.showModal() },
+    { group: 'Projects', label: 'AutoClip Studio (Python / FFmpeg)', sub: 'GitHub Repo', url: 'https://github.com/Regiiix/local-video-clipper' },
+    { group: 'Projects', label: 'Cisco Packet Tracer Network Labs', sub: 'Inspect Topology', action: () => document.getElementById('packet-tracer-preview')?.click() },
+    { group: 'Projects', label: 'ClearSpend (Next.js / TypeScript)', sub: 'Live Demo', url: 'https://clearspend-ph.vercel.app/' },
+    { group: 'Projects', label: 'Interactive Pomodoro Zen Space', sub: 'Live Demo', url: 'https://pomodoro-space.vercel.app/' },
+    { group: 'Verified Credentials', label: 'Verify PhilNITS IP Passer', sub: 'philnits.org', url: 'https://philnits.org/passers-ip/' },
+    { group: 'Verified Credentials', label: 'Verify Introduction to Modern AI', sub: 'Credly', url: 'https://www.credly.com/badges/b2c08c21-ab53-4bdf-8c42-9d5e8437c0b8/public_url' },
+    { group: 'Verified Credentials', label: 'Verify Prompt Like an Engineer', sub: 'Credly', url: 'https://www.credly.com/badges/e307f0ec-96ec-415c-98dd-b842e8928870/public_url' },
+    { group: 'Verified Credentials', label: 'Verify Operating Systems Support', sub: 'Credly', url: 'https://www.credly.com/badges/94b6d583-4962-409c-85f2-afc67b01527c/public_url' },
+    { group: 'Verified Credentials', label: 'Verify Computer Hardware Basics', sub: 'Credly', url: 'https://www.credly.com/badges/e176bbd8-3655-48fc-b128-3f6b41d71d0b/public_url' },
+    { group: 'Sections & Actions', label: 'Download Resume (PDF)', sub: 'Resume.pdf', url: 'assets/Resume.pdf?v=20261210' },
+    { group: 'Sections & Actions', label: 'Copy Email (reginaldcano@gmail.com)', sub: 'Clipboard', action: () => document.querySelector('#contact .copy-button')?.click() },
+    { group: 'Sections & Actions', label: 'About & Freelance Experience', sub: '#about', action: () => scrollToTarget('#about') },
+    { group: 'Sections & Actions', label: 'Technical Skills Ledger', sub: '#skills', action: () => scrollToTarget('#skills') },
+    { group: 'Sections & Actions', label: 'Leadership & Recognition', sub: '#leadership', action: () => scrollToTarget('#leadership') },
+    { group: 'Profiles', label: 'GitHub — @Regiiix', sub: 'github.com', url: 'https://github.com/Regiiix' },
+    { group: 'Profiles', label: 'LinkedIn — Reginald Cano', sub: 'linkedin.com', url: 'https://www.linkedin.com/in/reginald-cano/' }
+];
+
+function scrollToTarget(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth' });
+}
+
+if (cmdDialog && cmdInput && cmdResults) {
+    let filteredCommands = [...commands];
+    let selectedIndex = 0;
+
+    const executeCommand = (item) => {
+        if (!item) return;
+        cmdDialog.close();
+        if (item.url) {
+            window.open(item.url, '_blank', 'noopener,noreferrer');
+        } else if (typeof item.action === 'function') {
+            item.action();
+        }
+    };
+
+    const renderCommands = () => {
+        const query = cmdInput.value.trim().toLowerCase();
+        filteredCommands = query
+            ? commands.filter(c => c.label.toLowerCase().includes(query) || c.sub.toLowerCase().includes(query) || c.group.toLowerCase().includes(query))
+            : [...commands];
+
+        selectedIndex = 0;
+        cmdResults.replaceChildren();
+
+        if (!filteredCommands.length) {
+            const empty = document.createElement('p');
+            empty.className = 'cmd-empty';
+            empty.textContent = `No matches for "${cmdInput.value.trim()}"`;
+            cmdResults.append(empty);
+            return;
+        }
+
+        let currentGroup = '';
+        filteredCommands.forEach((item, index) => {
+            if (item.group !== currentGroup) {
+                currentGroup = item.group;
+                const heading = document.createElement('div');
+                heading.className = 'cmd-group-label';
+                heading.textContent = currentGroup;
+                cmdResults.append(heading);
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cmd-item';
+            btn.setAttribute('role', 'option');
+            btn.setAttribute('aria-selected', String(index === selectedIndex));
+            btn.dataset.index = String(index);
+
+            const title = document.createElement('span');
+            title.textContent = item.label;
+            const sub = document.createElement('span');
+            sub.className = 'cmd-item-sub';
+            sub.textContent = item.sub;
+            btn.append(title, sub);
+
+            btn.addEventListener('mouseenter', () => updateSelection(index));
+            btn.addEventListener('click', () => executeCommand(item));
+            cmdResults.append(btn);
+        });
+    };
+
+    const updateSelection = (nextIndex) => {
+        if (!filteredCommands.length) return;
+        selectedIndex = (nextIndex + filteredCommands.length) % filteredCommands.length;
+        const buttons = cmdResults.querySelectorAll('.cmd-item');
+        buttons.forEach((btn, idx) => {
+            const active = idx === selectedIndex;
+            btn.setAttribute('aria-selected', String(active));
+            if (active) btn.scrollIntoView({ block: 'nearest' });
+        });
+    };
+
+    const openPalette = () => {
+        if (cmdDialog.open) return;
+        cmdInput.value = '';
+        renderCommands();
+        cmdDialog.showModal();
+        cmdInput.focus({ preventScroll: true });
+    };
+
+    document.querySelectorAll('[data-open-palette]').forEach(btn => {
+        btn.addEventListener('click', openPalette);
+    });
+
+    document.addEventListener('keydown', event => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            if (cmdDialog.open) cmdDialog.close();
+            else openPalette();
+        }
+    });
+
+    cmdInput.addEventListener('input', renderCommands);
+    cmdInput.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            updateSelection(selectedIndex + 1);
+        } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            updateSelection(selectedIndex - 1);
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            executeCommand(filteredCommands[selectedIndex]);
+        }
+    });
+}
+
+// Native modal dialogs with gallery navigation & keyboard controls.
 const imageDialog = document.getElementById('image-modal');
 const modalImage = document.getElementById('lightbox-img');
 const modalTitle = document.getElementById('image-modal-title');
@@ -174,7 +442,9 @@ if (imageDialog && modalImage && modalTitle && modalClose) {
         const group = previewButton.dataset.gallery;
         activeGallery = group
             ? Array.from(document.querySelectorAll(`.image-preview[data-gallery="${group}"]`))
+                .filter(btn => !btn.closest('.stack-plate[hidden]'))
             : [previewButton];
+        if (!activeGallery.length) activeGallery = [previewButton];
         activeGalleryIndex = Math.max(0, activeGallery.indexOf(previewButton));
         renderPreviewSlide(previewButton);
         imageDialog.showModal();
@@ -244,16 +514,6 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
             }
             pressedOutside = false;
         });
-    });
-}
-
-const backToTop = document.querySelector('.back-to-top');
-if (backToTop) {
-    const updateBackToTop = () => backToTop.classList.toggle('visible', window.scrollY > 500);
-    window.addEventListener('scroll', updateBackToTop, { passive: true });
-    updateBackToTop();
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
     });
 }
 

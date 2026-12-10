@@ -1,5 +1,5 @@
 // Service Worker for Portfolio - Efficient Cache Lifetimes
-const CACHE_VERSION = 'v1.11.0';
+const CACHE_VERSION = 'v2.0.1-obsidian';
 const STATIC_CACHE = `portfolio-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `portfolio-dynamic-${CACHE_VERSION}`;
 
@@ -7,8 +7,8 @@ const DYNAMIC_CACHE = `portfolio-dynamic-${CACHE_VERSION}`;
 const PRECACHE_ASSETS = [
     './',
     './index.html',
-    './css/styles.css?v=20261210-ui11',
-    './js/main.js?v=20261210-ui11',
+    './css/styles.css?v=20261210-obsidian2',
+    './js/main.js?v=20261210-obsidian2',
     './assets/portfolio_profile.webp',
     './assets/portfolio_profile.jpg',
     './assets/ico.ico'

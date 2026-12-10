@@ -7,7 +7,7 @@
     <link rel="canonical" href="https://regiiix-portfolio.vercel.app/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="Reginald Cano">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#07080C">
     
     <!-- DNS Prefetch & Preconnect for faster resource discovery -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -18,11 +18,11 @@
     <!-- Preload LCP image for faster Largest Contentful Paint -->
     <link rel="preload" as="image" href="assets/portfolio_profile.webp" type="image/webp" fetchpriority="high">
     
-    <!-- Load critical fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Typography: Outfit + Space Grotesk + JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Main stylesheet & Icons -->
-    <link rel="stylesheet" href="css/styles.css?v=20261210-ui11">
+    <link rel="stylesheet" href="css/styles.css?v=20261210-obsidian2">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="assets/ico.ico" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -160,223 +160,265 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Fixed Navigation -->
-    <header class="site-header">
-        <nav class="nav container" aria-label="Primary">
-            <a href="#home" class="nav-logo" aria-label="Reginald Cano Portfolio — Home">RC</a>
-            <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <div id="primary-navigation" class="nav-links">
-                <a href="#work">Work</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#certifications">Credentials</a>
-                <a href="#leadership">Recognition</a>
-                <a href="#contact">Contact</a>
-                <a href="assets/Resume.pdf?v=20261210" target="_blank" rel="noopener noreferrer" class="nav-drawer-cta">Resume <span aria-hidden="true">&nearr;</span></a>
+    <!-- Minimal Static Top Utility Bar -->
+    <header class="top-bar">
+        <div class="container top-bar-inner">
+            <a href="#home" class="brand-mark" aria-label="Reginald Cano Portfolio — Home">
+                <span class="brand-badge">RC</span>
+                <span class="brand-name">Reginald Cano</span>
+            </a>
+            <div class="top-bar-right">
+                <span id="local-clock" class="top-clock">Maasin City, PH</span>
+                <a href="assets/Resume.pdf?v=20261210" target="_blank" rel="noopener noreferrer" class="top-resume">
+                    <span>Resume</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
             </div>
-            <a href="assets/Resume.pdf?v=20261210" target="_blank" rel="noopener noreferrer" class="nav-cta">Resume <span aria-hidden="true">&nearr;</span></a>
-        </nav>
+        </div>
     </header>
-    <div class="nav-backdrop" aria-hidden="true"></div>
 
     <main id="main-content" tabindex="-1">
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <p class="hero-label"><span class="status-dot" aria-hidden="true"></span>IT Support, Networking &amp; Full-Stack / IoT</p>
-                <h1 class="hero-title">
-                    <span class="line">Reginald</span>
-                    <span class="line surname">Cano</span>
-                </h1>
-                <p class="hero-tagline">PhilNITS IP Passer and Computer Science student with Cisco Networking Academy certifications, hands-on Packet Tracer labs, and web &amp; IoT projects. Based in Maasin City, Southern Leyte, Philippines.</p>
-                <p class="hero-availability">Open to internships &amp; entry-level IT or developer roles &middot; Graduating Apr 2027</p>
-                <div class="hero-actions">
-                    <a href="#work" class="button button-primary">View Projects</a>
-                    <a href="assets/Resume.pdf?v=20261210" class="button button-secondary" download="Reginald-Cano-Resume.pdf">Download Resume</a>
+        <!-- Hero Section with Live Network-Pulse Canvas -->
+        <section id="home" class="hero">
+            <canvas id="signal-canvas" class="signal-canvas" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="hero-status"><span class="live-dot" aria-hidden="true"></span>Open to internships &amp; entry-level IT or dev roles &middot; Graduating Apr 2027</p>
+                    <h1 class="hero-title">Reginald <span class="hero-surname">Cano</span></h1>
+                    <p class="hero-role">IT Support, Networking &amp; Full-Stack / IoT</p>
+                    <p class="hero-tagline">PhilNITS IP Passer and Computer Science student in Maasin City building ESP32 telemetry hardware, Cisco Packet Tracer network labs, freelance laptop optimizations, and TypeScript/Python applications.</p>
+                    <div class="hero-actions">
+                        <a href="#work" class="button button-primary">Explore Work</a>
+                        <a href="assets/Resume.pdf?v=20261210" class="button button-secondary" download="Reginald-Cano-Resume.pdf">Download Resume</a>
+                        <button type="button" class="button button-ghost" data-open-palette>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <span>Quick Jump</span>
+                            <kbd>Ctrl K</kbd>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-portrait-frame">
+                        <picture>
+                            <source srcset="assets/portfolio_profile.webp" type="image/webp">
+                            <img src="assets/portfolio_profile.jpg" alt="Reginald Cano — IT, Networking and Full-Stack Portfolio Portrait" width="620" height="1024" fetchpriority="high" decoding="async">
+                        </picture>
+                    </div>
                 </div>
             </div>
-            <div class="hero-image">
-                <div class="hero-portrait-frame">
-                    <!-- LCP element: high priority, no lazy loading -->
-                    <picture>
-                        <source srcset="assets/portfolio_profile.webp" type="image/webp">
-                        <img src="assets/portfolio_profile.jpg" alt="Reginald Cano — IT, Networking and Full-Stack Portfolio Portrait" width="620" height="1024" fetchpriority="high" decoding="async">
-                    </picture>
+        </section>
+
+        <!-- Selected Work: Stacking Plates -->
+        <section id="work" class="section-band">
+            <div class="container">
+                <div class="section-top">
+                    <div class="section-heading-group">
+                        <h2>Selected Work</h2>
+                        <p id="work-filter-status" class="section-sub" aria-live="polite">Showing all 5 engineering projects and network labs</p>
+                    </div>
+                    <div class="work-filters" role="toolbar" aria-label="Filter projects by domain">
+                        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All (5)</button>
+                        <button type="button" class="filter-chip" data-filter="iot" aria-pressed="false">IoT &amp; Hardware</button>
+                        <button type="button" class="filter-chip" data-filter="networking" aria-pressed="false">Networking</button>
+                        <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web &amp; Desktop</button>
+                    </div>
+                </div>
+
+                <div class="stack-deck">
+                    <article class="stack-plate is-flagship" data-domains="iot web" style="--plate-index: 0;">
+                        <div class="plate-image capstone-visual">
+                            <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge WattWatch energy monitoring dashboard" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/wattwatch_dashboard.webp" type="image/webp">
+                                    <img src="assets/wattwatch_dashboard.jpg" alt="WattWatch dashboard showing a 4-step energy setup guide, monthly bill estimate, live smart plug wattage, and saved appliances" width="1024" height="496" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                        </div>
+                        <div class="plate-info">
+                            <div class="plate-meta">
+                                <span class="plate-seq">01 / 05</span>
+                                <span class="featured-badge">Featured Capstone</span>
+                                <span class="project-year">Apr &ndash; Dec 2026</span>
+                            </div>
+                            <h3>WattWatch</h3>
+                            <p class="project-role">Capstone Project Leader &middot; IoT Appliance Energy Monitor</p>
+                            <div class="arch-flow" aria-label="Architecture flow">
+                                <span class="arch-node">ESP32 / FreeRTOS</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">Supabase</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">Next.js Dashboard</span>
+                            </div>
+                            <p>Led the capstone team building an ESP32 hardware and Arduino C++ firmware monitor with offline buffering for Wi-Fi outages, hashed API-key device pairing with 24-hour leases, and a Next.js and TypeScript dashboard for live consumption, appliance-level usage estimates, and monthly budgets.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Next.js</li>
+                                <li>TypeScript</li>
+                                <li>ESP32</li>
+                                <li>Arduino C++</li>
+                                <li>Supabase</li>
+                                <li>Vercel</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://www.wattwatch.live/" target="_blank" rel="noopener noreferrer" class="project-link">View Live App <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                                <button type="button" class="project-link project-link-btn project-link-muted" command="show-modal" commandfor="wattwatch-case-study" data-open-dialog="wattwatch-case-study">Read Case Study <span class="arrow" aria-hidden="true">&rarr;</span></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stack-plate" data-domains="web" style="--plate-index: 1;">
+                        <div class="plate-image autoclip-visual">
+                            <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge AutoClip Studio ready clips dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/autoclip_studio.webp" type="image/webp">
+                                    <img src="assets/autoclip_studio.jpg" alt="AutoClip Studio dashboard showing GPU NVENC status, Ready Clips filters, and four scored 1080x1920 vertical video clips with QC Pass badges" width="1024" height="494" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                        </div>
+                        <div class="plate-info">
+                            <div class="plate-meta">
+                                <span class="plate-seq">02 / 05</span>
+                                <span class="project-year">December 2026</span>
+                            </div>
+                            <h3>AutoClip Studio</h3>
+                            <p class="project-role">Creator &amp; Developer &middot; Local-First Video Clipping Studio</p>
+                            <div class="arch-flow" aria-label="Pipeline flow">
+                                <span class="arch-node">Faster-Whisper</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">MediaPipe 9:16</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">FFmpeg NVENC + 6-Pt QC</span>
+                            </div>
+                            <p>Built an open-source, local-first vertical video clipping studio powered by Faster-Whisper, FFmpeg, and automatic GPU/CPU encoder detection (NVENC, AMF, QSV, VideoToolbox, x264). Ranks highlights with Gemini 2.5 Flash or local Ollama/heuristic fallbacks, reframes 9:16 active speakers with MediaPipe, burns animated ASS subtitles, and runs 6 automated QC checks through a React and Tailwind broadcast workspace.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Python</li>
+                                <li>React</li>
+                                <li>Tailwind CSS</li>
+                                <li>FFmpeg</li>
+                                <li>Faster-Whisper</li>
+                                <li>MediaPipe</li>
+                                <li>SQLite</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://github.com/Regiiix/local-video-clipper" target="_blank" rel="noopener noreferrer" class="project-link">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stack-plate" data-domains="networking" style="--plate-index: 2;">
+                        <div class="plate-image network-visual">
+                            <button type="button" id="packet-tracer-preview" class="image-preview" data-gallery="projects" aria-label="Enlarge Cisco Packet Tracer network lab diagram" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/cisco_packet_tracer_labs.webp" type="image/webp">
+                                    <img src="assets/cisco_packet_tracer_labs.png" alt="Cisco Packet Tracer network lab with one router, two switches, and six computers" width="602" height="320" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                        </div>
+                        <div class="plate-info">
+                            <div class="plate-meta">
+                                <span class="plate-seq">03 / 05</span>
+                                <span class="project-year">September &ndash; October 2026</span>
+                            </div>
+                            <h3>Cisco Packet Tracer Network Labs</h3>
+                            <p class="project-role">Independent Study</p>
+                            <div class="arch-flow" aria-label="Topology summary">
+                                <span class="arch-node">1 Router</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">2 Switches (VLANs)</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">6 Hosts</span>
+                            </div>
+                            <p>Designed small-office networks with multiple routers and switches, VLAN segmentation, and inter-VLAN routing. Planned IP addresses using subnetting, checked connectivity with ping and traceroute, and documented basic device hardening with passwords and port security.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Networking</li>
+                                <li>VLANs</li>
+                                <li>Subnetting</li>
+                                <li>Port Security</li>
+                            </ul>
+                            <div class="project-links">
+                                <button type="button" class="project-link project-link-btn" data-open-preview="packet-tracer-preview">Inspect Topology Diagram <span class="arrow" aria-hidden="true">&rarr;</span></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stack-plate" data-domains="web" style="--plate-index: 3;">
+                        <div class="plate-image clearspend-visual">
+                            <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge ClearSpend personal finance dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/clearspend_dashboard.webp" type="image/webp">
+                                    <img src="assets/clearspend_dashboard.png" alt="ClearSpend dashboard showing monthly money out, money in, net worth, cash wallet balance, recent activity, and spending insights" width="1024" height="498" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                        </div>
+                        <div class="plate-info">
+                            <div class="plate-meta">
+                                <span class="plate-seq">04 / 05</span>
+                                <span class="project-year">August &ndash; November 2026</span>
+                            </div>
+                            <h3>ClearSpend</h3>
+                            <p class="project-role">Developer &middot; Budget &amp; Financial Record System</p>
+                            <div class="arch-flow" aria-label="Application flow">
+                                <span class="arch-node">Next.js App</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">Zod Validation</span>
+                                <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+                                <span class="arch-node">WCAG 2.1 AA Ledger</span>
+                            </div>
+                            <p>Built a personal budgeting web app in Next.js, TypeScript, and Tailwind CSS around HCI and WCAG 2.1 AA accessibility principles, featuring live net worth, transaction tracking, budget caps, undo recovery for deletions, and real-time validation with React Hook Form and Zod.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Next.js</li>
+                                <li>TypeScript</li>
+                                <li>Tailwind CSS</li>
+                                <li>React Hook Form</li>
+                                <li>Zod</li>
+                                <li>Vercel</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://clearspend-ph.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                                <a href="https://github.com/Regiiix/ClearSpend" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stack-plate" data-domains="web" style="--plate-index: 4;">
+                        <div class="plate-image widescreen-visual">
+                            <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge Interactive Pomodoro Zen Space screenshot" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/pomodoro_zen_space.webp" type="image/webp">
+                                    <img src="assets/pomodoro_zen_space.jpg" alt="Interactive Pomodoro Zen Space desktop timer showing Focus mode, 25:00 countdown, scene selector, ambient sound controls, and volume slider" width="1024" height="492" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                        </div>
+                        <div class="plate-info">
+                            <div class="plate-meta">
+                                <span class="plate-seq">05 / 05</span>
+                                <span class="project-year">2026</span>
+                            </div>
+                            <h3>Interactive Pomodoro Zen Space</h3>
+                            <p>A Pomodoro focus timer with focus and break sessions, ambient sounds, and selectable scenes to create a calm study space.</p>
+                            <ul class="project-tags" role="list">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://pomodoro-space.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                                <a href="https://github.com/Regiiix/Interactive-Pomodoro-Zen-Space" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-        <div class="hero-scroll" aria-hidden="true">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Work Section -->
-    <section id="work" class="work">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">01</span>
-                <h2>Selected Projects</h2>
-            </div>
-            <div class="projects-grid">
-                <article class="project-card featured">
-                    <div class="project-image capstone-visual">
-                        <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge WattWatch energy monitoring dashboard" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/wattwatch_dashboard.webp" type="image/webp">
-                                <img src="assets/wattwatch_dashboard.jpg" alt="WattWatch dashboard showing a 4-step energy setup guide, monthly bill estimate, live smart plug wattage, and saved appliances" width="1024" height="496" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta">
-                            <span class="featured-badge">Featured Capstone</span>
-                            <span class="project-year">Apr &ndash; Dec 2026</span>
-                        </div>
-                        <h3>WattWatch</h3>
-                        <p class="project-role">Capstone Project Leader &middot; IoT Appliance Energy Monitor</p>
-                        <p>Led the capstone team building an ESP32 hardware and Arduino C++ firmware monitor with offline buffering for Wi-Fi outages, hashed API-key device pairing with 24-hour leases, and a Next.js and TypeScript dashboard for live consumption, appliance-level usage estimates, and monthly budgets.</p>
-                        <ul class="project-tags" role="list">
-                            <li>Next.js</li>
-                            <li>TypeScript</li>
-                            <li>ESP32</li>
-                            <li>Arduino C++</li>
-                            <li>Supabase</li>
-                            <li>Vercel</li>
-                        </ul>
-                        <div class="project-links">
-                            <a href="https://www.wattwatch.live/" target="_blank" rel="noopener noreferrer" class="project-link">View Live App <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                            <button type="button" class="project-link project-link-btn project-link-muted" command="show-modal" commandfor="wattwatch-case-study" data-open-dialog="wattwatch-case-study">Read Case Study <span class="arrow" aria-hidden="true">&rarr;</span></button>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-row">
-                    <div class="project-image autoclip-visual">
-                        <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge AutoClip Studio ready clips dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/autoclip_studio.webp" type="image/webp">
-                                <img src="assets/autoclip_studio.jpg" alt="AutoClip Studio dashboard showing GPU NVENC status, Ready Clips filters, and four scored 1080x1920 vertical video clips with QC Pass badges" width="1024" height="494" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-year">December 2026</span>
-                        <h3>AutoClip Studio</h3>
-                        <p class="project-role">Creator &amp; Developer &middot; Local-First Video Clipping Studio</p>
-                        <p>Built an open-source, local-first vertical video clipping studio powered by Faster-Whisper, FFmpeg, and automatic GPU/CPU encoder detection (NVENC, AMF, QSV, VideoToolbox, x264). Ranks highlights with Gemini 2.5 Flash or local Ollama/heuristic fallbacks, reframes 9:16 active speakers with MediaPipe, burns animated ASS subtitles, and runs 6 automated QC checks through a React and Tailwind broadcast workspace.</p>
-                        <ul class="project-tags" role="list">
-                            <li>Python</li>
-                            <li>React</li>
-                            <li>Tailwind CSS</li>
-                            <li>FFmpeg</li>
-                            <li>Faster-Whisper</li>
-                            <li>MediaPipe</li>
-                            <li>SQLite</li>
-                        </ul>
-                        <div class="project-links">
-                            <a href="https://github.com/Regiiix/local-video-clipper" target="_blank" rel="noopener noreferrer" class="project-link">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-row">
-                    <div class="project-image network-visual">
-                        <button type="button" id="packet-tracer-preview" class="image-preview" data-gallery="projects" aria-label="Enlarge Cisco Packet Tracer network lab diagram" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/cisco_packet_tracer_labs.webp" type="image/webp">
-                                <img src="assets/cisco_packet_tracer_labs.png" alt="Cisco Packet Tracer network lab with one router, two switches, and six computers" width="602" height="320" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-year">September &ndash; October 2026</span>
-                        <h3>Cisco Packet Tracer Network Labs</h3>
-                        <p class="project-role">Independent Study</p>
-                        <p>Designed small-office networks with multiple routers and switches, VLAN segmentation, and inter-VLAN routing. Planned IP addresses using subnetting, checked connectivity with ping and traceroute, and documented basic device hardening with passwords and port security.</p>
-                        <ul class="project-tags" role="list">
-                            <li>Networking</li>
-                            <li>VLANs</li>
-                            <li>Subnetting</li>
-                            <li>Port Security</li>
-                        </ul>
-                        <div class="project-links">
-                            <button type="button" class="project-link project-link-btn" data-open-preview="packet-tracer-preview">Inspect Topology Diagram <span class="arrow" aria-hidden="true">&rarr;</span></button>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-row">
-                    <div class="project-image widescreen-visual">
-                        <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge Interactive Pomodoro Zen Space screenshot" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/pomodoro_zen_space.webp" type="image/webp">
-                                <img src="assets/pomodoro_zen_space.jpg" alt="Interactive Pomodoro Zen Space desktop timer showing Focus mode, 25:00 countdown, scene selector, ambient sound controls, and volume slider" width="1024" height="492" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-year">2026</span>
-                        <h3>Interactive Pomodoro Zen Space</h3>
-                        <p>A Pomodoro focus timer with focus and break sessions, ambient sounds, and selectable scenes to create a calm study space.</p>
-                        <ul class="project-tags" role="list">
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>JavaScript</li>
-                        </ul>
-                        <div class="project-links">
-                            <a href="https://pomodoro-space.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                            <a href="https://github.com/Regiiix/Interactive-Pomodoro-Zen-Space" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-row">
-                    <div class="project-image clearspend-visual">
-                        <button type="button" class="image-preview" data-gallery="projects" aria-label="Enlarge ClearSpend personal finance dashboard screenshot" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/clearspend_dashboard.webp" type="image/webp">
-                                <img src="assets/clearspend_dashboard.png" alt="ClearSpend dashboard showing monthly money out, money in, net worth, cash wallet balance, recent activity, and spending insights" width="1024" height="498" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-year">August &ndash; November 2026</span>
-                        <h3>ClearSpend</h3>
-                        <p class="project-role">Developer &middot; Budget &amp; Financial Record System</p>
-                        <p>Built a personal budgeting web app in Next.js, TypeScript, and Tailwind CSS around HCI and WCAG 2.1 AA accessibility principles, featuring live net worth, transaction tracking, budget caps, undo recovery for deletions, and real-time validation with React Hook Form and Zod.</p>
-                        <ul class="project-tags" role="list">
-                            <li>Next.js</li>
-                            <li>TypeScript</li>
-                            <li>Tailwind CSS</li>
-                            <li>React Hook Form</li>
-                            <li>Zod</li>
-                            <li>Vercel</li>
-                        </ul>
-                        <div class="project-links">
-                            <a href="https://clearspend-ph.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                            <a href="https://github.com/Regiiix/ClearSpend" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Source Code <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- About & Experience Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">02</span>
+        <!-- About & Experience -->
+        <section id="about" class="section-band section-alt">
+            <div class="container">
                 <h2>About &amp; Experience</h2>
-            </div>
-            <div class="subsection-block">
                 <div class="about-grid">
                     <div class="about-text">
                         <p class="about-intro">I'm Reginald A. Cano, a Bachelor of Science in Computer Science student at Saint Joseph College and a PhilNITS IP Passer, seeking an entry-level technical or network support role.</p>
@@ -398,336 +440,361 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div id="experience" class="subsection-block">
-                <h3 class="subsection-title">Experience</h3>
-                <ol class="timeline" role="list">
-                    <li class="timeline-item current">
-                        <p class="detail-date">Mar 2026 &ndash; Present</p>
-                        <h4>Freelance Laptop Technician</h4>
-                        <p class="detail-organization">Self-Employed &middot; Maasin City</p>
-                        <ul class="detail-list">
-                            <li>Independently handled paid laptop service commissions, including deep cleaning, OS formatting, and software setup, leaving client machines clean and ready to use.</li>
-                            <li>Tuned CPU and GPU clock speeds through underclocking and overclocking to improve overall performance, adjusting each setup to the client's needs.</li>
-                        </ul>
-                    </li>
-                </ol>
-            </div>
-        </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">03</span>
+                <div id="experience" class="subsection-block">
+                    <h3 class="subsection-title">Experience</h3>
+                    <ol class="timeline" role="list">
+                        <li class="timeline-item current">
+                            <p class="detail-date">Mar 2026 &ndash; Present</p>
+                            <h4>Freelance Laptop Technician</h4>
+                            <p class="detail-organization">Self-Employed &middot; Maasin City</p>
+                            <ul class="detail-list">
+                                <li>Independently handled paid laptop service commissions, including deep cleaning, OS formatting, and software setup, leaving client machines clean and ready to use.</li>
+                                <li>Tuned CPU and GPU clock speeds through underclocking and overclocking to improve overall performance, adjusting each setup to the client's needs.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Ledger -->
+        <section id="skills" class="section-band">
+            <div class="container">
                 <h2>Skills &amp; Tools</h2>
+                <div class="skills-ledger">
+                    <div class="skill-row">
+                        <h3>Programming &amp; Web</h3>
+                        <ul class="skill-list" role="list">
+                            <li>Java</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>TypeScript</li>
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>PHP</li>
+                            <li>SQL (phpMyAdmin, PostgreSQL)</li>
+                            <li>MySQL</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>IoT &amp; Embedded</h3>
+                        <ul class="skill-list" role="list">
+                            <li>ESP32</li>
+                            <li>Arduino C++</li>
+                            <li>FreeRTOS</li>
+                            <li>IoT Device Integration</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>Networking</h3>
+                        <ul class="skill-list" role="list">
+                            <li>Cisco Packet Tracer</li>
+                            <li>IP Addressing &amp; Subnetting</li>
+                            <li>VLANs</li>
+                            <li>Inter-VLAN Routing</li>
+                            <li>Basic Router &amp; Switch Configuration</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>Technical Support</h3>
+                        <ul class="skill-list" role="list">
+                            <li>Computer Literacy</li>
+                            <li>Computer Hardware Basics</li>
+                            <li>Operating Systems Support</li>
+                            <li>Equipment Maintenance &amp; Deep Cleaning</li>
+                            <li>Laptop Performance Tuning (Underclocking &amp; Overclocking)</li>
+                            <li>Software Installation</li>
+                            <li>Problem Solving</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>AI &amp; Data Privacy</h3>
+                        <ul class="skill-list" role="list">
+                            <li>Prompt Engineering</li>
+                            <li>Generative AI</li>
+                            <li>AI Ethics</li>
+                            <li>Data Privacy</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>Data &amp; Analysis</h3>
+                        <ul class="skill-list" role="list">
+                            <li>Linear &amp; Multiple Regression</li>
+                            <li>Data Cleaning</li>
+                            <li>Data Visualization</li>
+                            <li>Pivot Tables</li>
+                            <li>Excel</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>Developer Tools &amp; Professional</h3>
+                        <ul class="skill-list" role="list">
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Supabase</li>
+                            <li>Vercel</li>
+                            <li>XAMPP</li>
+                            <li>Arduino IDE</li>
+                            <li>Microsoft Office Suite (Word, Excel, PowerPoint)</li>
+                            <li>Customer Service</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <div class="skills-ledger">
-                <div class="skill-row">
-                    <h3>Programming &amp; Web</h3>
-                    <ul class="skill-list" role="list">
-                        <li>Java</li>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>TypeScript</li>
-                        <li>React</li>
-                        <li>Next.js</li>
-                        <li>PHP</li>
-                        <li>SQL (phpMyAdmin, PostgreSQL)</li>
-                        <li>MySQL</li>
-                        <li>Python</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>IoT &amp; Embedded</h3>
-                    <ul class="skill-list" role="list">
-                        <li>ESP32</li>
-                        <li>Arduino C++</li>
-                        <li>FreeRTOS</li>
-                        <li>IoT Device Integration</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Networking</h3>
-                    <ul class="skill-list" role="list">
-                        <li>Cisco Packet Tracer</li>
-                        <li>IP Addressing &amp; Subnetting</li>
-                        <li>VLANs</li>
-                        <li>Inter-VLAN Routing</li>
-                        <li>Basic Router &amp; Switch Configuration</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Technical Support</h3>
-                    <ul class="skill-list" role="list">
-                        <li>Computer Literacy</li>
-                        <li>Computer Hardware Basics</li>
-                        <li>Operating Systems Support</li>
-                        <li>Equipment Maintenance &amp; Deep Cleaning</li>
-                        <li>Laptop Performance Tuning (Underclocking &amp; Overclocking)</li>
-                        <li>Software Installation</li>
-                        <li>Problem Solving</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>AI &amp; Data Privacy</h3>
-                    <ul class="skill-list" role="list">
-                        <li>Prompt Engineering</li>
-                        <li>Generative AI</li>
-                        <li>AI Ethics</li>
-                        <li>Data Privacy</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Data &amp; Analysis</h3>
-                    <ul class="skill-list" role="list">
-                        <li>Linear &amp; Multiple Regression</li>
-                        <li>Data Cleaning</li>
-                        <li>Data Visualization</li>
-                        <li>Pivot Tables</li>
-                        <li>Excel</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Developer Tools &amp; Professional</h3>
-                    <ul class="skill-list" role="list">
-                        <li>Git</li>
-                        <li>GitHub</li>
-                        <li>Supabase</li>
-                        <li>Vercel</li>
-                        <li>XAMPP</li>
-                        <li>Arduino IDE</li>
-                        <li>Microsoft Office Suite (Word, Excel, PowerPoint)</li>
-                        <li>Customer Service</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Credentials & Education Section -->
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">04</span>
+        <!-- Verified Credentials & Education -->
+        <section id="certifications" class="section-band section-alt">
+            <div class="container">
                 <h2>Credentials &amp; Education</h2>
-            </div>
-            <div class="subsection-block">
-                <h3 class="subsection-title">Certifications</h3>
-                <ul class="credentials-ledger" role="list">
-                    <li class="credential-row featured-credential">
-                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
-                        <div class="credential-name">
-                            <h4>PhilNITS IP Passer</h4>
-                            <span class="featured-badge">National</span>
-                        </div>
-                        <p class="credential-org">Philippine National IT Standards Foundation</p>
-                        <a href="https://philnits.org/passers-ip/" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify PhilNITS IP Passer on official passers list">Passers List <span aria-hidden="true">&nearr;</span></a>
-                    </li>
-                    <li class="credential-row">
-                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
-                        <div class="credential-name">
-                            <h4>Introduction to Modern AI</h4>
-                        </div>
-                        <p class="credential-org">Cisco Networking Academy</p>
-                        <a href="https://www.credly.com/badges/b2c08c21-ab53-4bdf-8c42-9d5e8437c0b8/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Introduction to Modern AI Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
-                    </li>
-                    <li class="credential-row">
-                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
-                        <div class="credential-name">
-                            <h4>Prompt Like an Engineer</h4>
-                        </div>
-                        <p class="credential-org">Cisco Networking Academy</p>
-                        <a href="https://www.credly.com/badges/e307f0ec-96ec-415c-98dd-b842e8928870/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Prompt Like an Engineer Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
-                    </li>
-                    <li class="credential-row">
-                        <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
-                        <div class="credential-name">
-                            <h4>Operating Systems Support</h4>
-                        </div>
-                        <p class="credential-org">Cisco Networking Academy</p>
-                        <a href="https://www.credly.com/badges/94b6d583-4962-409c-85f2-afc67b01527c/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Operating Systems Support Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
-                    </li>
-                    <li class="credential-row">
-                        <p class="credential-date"><time datetime="2026-09">Sep 2026</time></p>
-                        <div class="credential-name">
-                            <h4>Computer Hardware Basics</h4>
-                        </div>
-                        <p class="credential-org">Cisco Networking Academy</p>
-                        <a href="https://www.credly.com/badges/e176bbd8-3655-48fc-b128-3f6b41d71d0b/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Computer Hardware Basics Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
-                    </li>
-                </ul>
-            </div>
-            <div id="education" class="subsection-block">
-                <h3 class="subsection-title">Education</h3>
-                <ol class="timeline" role="list">
-                    <li class="timeline-item current">
-                        <p class="detail-date">2023 &ndash; Expected Apr 2027</p>
-                        <h4>Bachelor of Science in Computer Science</h4>
-                        <p class="detail-organization">Saint Joseph College &middot; Maasin City, Southern Leyte</p>
-                        <ul class="detail-list">
-                            <li>Consistent Dean's Lister.</li>
-                            <li>CCS Quiz Champion, CCS Days (2025).</li>
-                            <li>Relevant coursework: Database Management (SQL/phpMyAdmin), Operating Systems, and Software Engineering.</li>
-                        </ul>
-                    </li>
-                    <li class="timeline-item">
-                        <p class="detail-date">2021 &ndash; 2023</p>
-                        <h4>Senior High School Diploma</h4>
-                        <p class="detail-organization">Saint Joseph College &ndash; Senior High School Department &middot; Maasin City, Southern Leyte</p>
-                        <ul class="detail-list">
-                            <li>Consistent Honor Student.</li>
-                            <li>Best Research Presenter (2023).</li>
-                        </ul>
-                    </li>
-                </ol>
-            </div>
-        </div>
-    </section>
+                <div class="subsection-block">
+                    <h3 class="subsection-title">Verified Certifications</h3>
+                    <ul class="credentials-ledger" role="list">
+                        <li class="credential-row featured-credential">
+                            <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                            <div class="credential-name">
+                                <h4>PhilNITS IP Passer</h4>
+                                <span class="featured-badge">National</span>
+                            </div>
+                            <p class="credential-org">Philippine National IT Standards Foundation</p>
+                            <a href="https://philnits.org/passers-ip/" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify PhilNITS IP Passer on official passers list">Passers List <span aria-hidden="true">&nearr;</span></a>
+                        </li>
+                        <li class="credential-row">
+                            <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                            <div class="credential-name">
+                                <h4>Introduction to Modern AI</h4>
+                            </div>
+                            <p class="credential-org">Cisco Networking Academy</p>
+                            <a href="https://www.credly.com/badges/b2c08c21-ab53-4bdf-8c42-9d5e8437c0b8/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Introduction to Modern AI Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
+                        </li>
+                        <li class="credential-row">
+                            <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                            <div class="credential-name">
+                                <h4>Prompt Like an Engineer</h4>
+                            </div>
+                            <p class="credential-org">Cisco Networking Academy</p>
+                            <a href="https://www.credly.com/badges/e307f0ec-96ec-415c-98dd-b842e8928870/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Prompt Like an Engineer Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
+                        </li>
+                        <li class="credential-row">
+                            <p class="credential-date"><time datetime="2026-10">Oct 2026</time></p>
+                            <div class="credential-name">
+                                <h4>Operating Systems Support</h4>
+                            </div>
+                            <p class="credential-org">Cisco Networking Academy</p>
+                            <a href="https://www.credly.com/badges/94b6d583-4962-409c-85f2-afc67b01527c/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Operating Systems Support Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
+                        </li>
+                        <li class="credential-row">
+                            <p class="credential-date"><time datetime="2026-09">Sep 2026</time></p>
+                            <div class="credential-name">
+                                <h4>Computer Hardware Basics</h4>
+                            </div>
+                            <p class="credential-org">Cisco Networking Academy</p>
+                            <a href="https://www.credly.com/badges/e176bbd8-3655-48fc-b128-3f6b41d71d0b/public_url" target="_blank" rel="noopener noreferrer" class="credential-verify" aria-label="Verify Computer Hardware Basics Credly badge">Verify Badge <span aria-hidden="true">&nearr;</span></a>
+                        </li>
+                    </ul>
+                </div>
 
-    <!-- Leadership & Recognition Section -->
-    <section id="leadership" class="leadership">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">05</span>
+                <div id="education" class="subsection-block">
+                    <h3 class="subsection-title">Education</h3>
+                    <ol class="timeline" role="list">
+                        <li class="timeline-item current">
+                            <p class="detail-date">2023 &ndash; Expected Apr 2027</p>
+                            <h4>Bachelor of Science in Computer Science</h4>
+                            <p class="detail-organization">Saint Joseph College &middot; Maasin City, Southern Leyte</p>
+                            <ul class="detail-list">
+                                <li>Consistent Dean's Lister.</li>
+                                <li>CCS Quiz Champion, CCS Days (2025).</li>
+                                <li>Relevant coursework: Database Management (SQL/phpMyAdmin), Operating Systems, and Software Engineering.</li>
+                            </ul>
+                        </li>
+                        <li class="timeline-item">
+                            <p class="detail-date">2021 &ndash; 2023</p>
+                            <h4>Senior High School Diploma</h4>
+                            <p class="detail-organization">Saint Joseph College &ndash; Senior High School Department &middot; Maasin City, Southern Leyte</p>
+                            <ul class="detail-list">
+                                <li>Consistent Honor Student.</li>
+                                <li>Best Research Presenter (2023).</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership & Academic Recognition -->
+        <section id="leadership" class="section-band">
+            <div class="container">
                 <h2>Leadership &amp; Recognition</h2>
-            </div>
-            <div class="subsection-block">
-                <h3 class="subsection-title">Leadership &amp; Activities</h3>
-                <div class="activities-grid">
-                    <article class="activity-item">
-                        <p class="detail-date">2024 &ndash; 2026</p>
-                        <h4>Java Facilitator</h4>
-                        <p class="detail-organization">Saint Joseph College CCS Department</p>
-                        <p>Assigned as a Java facilitator for second- to fourth-year Computer Science students during the department's CCS Days.</p>
-                    </article>
-                    <article class="activity-item">
-                        <p class="detail-date">2024 &middot; Collaborative Developer</p>
-                        <h4>Departmental Programming Challenge Champion</h4>
-                        <p class="detail-organization">CCS Department</p>
-                        <p>Worked with a team to win a competitive Java programming challenge, optimizing algorithmic logic to solve technical problems under strict time constraints.</p>
-                    </article>
-                    <article class="activity-item">
-                        <p class="detail-date">School Representative</p>
-                        <h4>Interschool MTAP Competitions</h4>
-                        <p>Selected to represent my school in mathematics competitions against regional student bodies.</p>
-                    </article>
+                <div class="subsection-block">
+                    <h3 class="subsection-title">Leadership &amp; Activities</h3>
+                    <div class="activities-grid">
+                        <article class="activity-item">
+                            <p class="detail-date">2024 &ndash; 2026</p>
+                            <h4>Java Facilitator</h4>
+                            <p class="detail-organization">Saint Joseph College CCS Department</p>
+                            <p>Assigned as a Java facilitator for second- to fourth-year Computer Science students during the department's CCS Days.</p>
+                        </article>
+                        <article class="activity-item">
+                            <p class="detail-date">2024 &middot; Collaborative Developer</p>
+                            <h4>Departmental Programming Challenge Champion</h4>
+                            <p class="detail-organization">CCS Department</p>
+                            <p>Worked with a team to win a competitive Java programming challenge, optimizing algorithmic logic to solve technical problems under strict time constraints.</p>
+                        </article>
+                        <article class="activity-item">
+                            <p class="detail-date">School Representative</p>
+                            <h4>Interschool MTAP Competitions</h4>
+                            <p>Selected to represent my school in mathematics competitions against regional student bodies.</p>
+                        </article>
+                    </div>
                 </div>
-            </div>
 
-            <div id="achievements" class="subsection-block">
-                <h3 class="subsection-title">Academic Recognition</h3>
-                <div class="achievements-grid">
-                    <figure class="achievement-item">
-                        <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge CCS Quiz Champion (2025)" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/CCSQUIZCHAMPION.webp" type="image/webp">
-                                <img src="assets/CCSQUIZCHAMPION.jpg" alt="CCS Quiz Champion award" width="1080" height="1080" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                        <figcaption>CCS Quiz Champion (2025)</figcaption>
-                    </figure>
-                    <figure class="achievement-item">
-                        <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Best Research Presenter (2023)" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/BestinResearchPresenter.webp" type="image/webp">
-                                <img src="assets/BestinResearchPresenter.jpg" alt="Best Research Presenter award" width="1280" height="960" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                        <figcaption>Best Research Presenter (2023)</figcaption>
-                    </figure>
-                    <figure class="achievement-item">
-                        <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Dean&#x27;s Lister - 1st Year First Semester" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/DeansListerPhoto(1stYear-FirstSemester)-800w.webp 800w, assets/DeansListerPhoto(1stYear-FirstSemester).webp 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" type="image/webp">
-                                <img src="assets/DeansListerPhoto(1stYear-FirstSemester).jpg" data-full-src="assets/DeansListerPhoto(1stYear-FirstSemester).webp" alt="Dean&#x27;s Lister award for first year, first semester" width="2048" height="1360" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                        <figcaption>Dean&#x27;s Lister - 1st Year First Semester</figcaption>
-                    </figure>
-                    <figure class="achievement-item">
-                        <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Dean&#x27;s Lister - 1st Year Second Semester" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/DeansListerPhoto(1stYear-SecondSemester)-800w.webp 800w, assets/DeansListerPhoto(1stYear-SecondSemester).webp 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" type="image/webp">
-                                <img src="assets/DeansListerPhoto(1stYear-SecondSemester).jpg" data-full-src="assets/DeansListerPhoto(1stYear-SecondSemester).webp" alt="Dean&#x27;s Lister award for first year, second semester" width="2048" height="1365" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                        <figcaption>Dean&#x27;s Lister - 1st Year Second Semester</figcaption>
-                    </figure>
-                    <figure class="achievement-item">
-                        <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Dean&#x27;s Lister - 2nd Year Second Semester" aria-haspopup="dialog" aria-controls="image-modal">
-                            <picture>
-                                <source srcset="assets/DeansListerPhoto(SecondYear-SecondSemester)-800w.webp 800w, assets/DeansListerPhoto(SecondYear-SecondSemester).webp 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" type="image/webp">
-                                <img src="assets/DeansListerPhoto(SecondYear-SecondSemester).jpg" data-full-src="assets/DeansListerPhoto(SecondYear-SecondSemester).webp" alt="Dean&#x27;s Lister award for second year, second semester" width="2048" height="1356" loading="lazy" decoding="async">
-                            </picture>
-                            <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-                        </button>
-                        <figcaption>Dean&#x27;s Lister - 2nd Year Second Semester</figcaption>
-                    </figure>
+                <div id="achievements" class="subsection-block">
+                    <h3 class="subsection-title">Academic Recognition</h3>
+                    <div class="achievements-grid">
+                        <figure class="achievement-item">
+                            <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge CCS Quiz Champion (2025)" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/CCSQUIZCHAMPION.webp" type="image/webp">
+                                    <img src="assets/CCSQUIZCHAMPION.jpg" alt="CCS Quiz Champion award" width="1080" height="1080" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                            <figcaption>CCS Quiz Champion (2025)</figcaption>
+                        </figure>
+                        <figure class="achievement-item">
+                            <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Best Research Presenter (2023)" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/BestinResearchPresenter.webp" type="image/webp">
+                                    <img src="assets/BestinResearchPresenter.jpg" alt="Best Research Presenter award" width="1280" height="960" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                            <figcaption>Best Research Presenter (2023)</figcaption>
+                        </figure>
+                        <figure class="achievement-item">
+                            <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Dean&#x27;s Lister - 1st Year First Semester" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/DeansListerPhoto(1stYear-FirstSemester)-800w.webp 800w, assets/DeansListerPhoto(1stYear-FirstSemester).webp 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" type="image/webp">
+                                    <img src="assets/DeansListerPhoto(1stYear-FirstSemester).jpg" data-full-src="assets/DeansListerPhoto(1stYear-FirstSemester).webp" alt="Dean&#x27;s Lister award for first year, first semester" width="2048" height="1360" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                            <figcaption>Dean&#x27;s Lister - 1st Year First Semester</figcaption>
+                        </figure>
+                        <figure class="achievement-item">
+                            <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Dean&#x27;s Lister - 1st Year Second Semester" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/DeansListerPhoto(1stYear-SecondSemester)-800w.webp 800w, assets/DeansListerPhoto(1stYear-SecondSemester).webp 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" type="image/webp">
+                                    <img src="assets/DeansListerPhoto(1stYear-SecondSemester).jpg" data-full-src="assets/DeansListerPhoto(1stYear-SecondSemester).webp" alt="Dean&#x27;s Lister award for first year, second semester" width="2048" height="1365" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                            <figcaption>Dean&#x27;s Lister - 1st Year Second Semester</figcaption>
+                        </figure>
+                        <figure class="achievement-item">
+                            <button type="button" class="image-preview" data-gallery="achievements" aria-label="Enlarge Dean&#x27;s Lister - 2nd Year Second Semester" aria-haspopup="dialog" aria-controls="image-modal">
+                                <picture>
+                                    <source srcset="assets/DeansListerPhoto(SecondYear-SecondSemester)-800w.webp 800w, assets/DeansListerPhoto(SecondYear-SecondSemester).webp 2048w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" type="image/webp">
+                                    <img src="assets/DeansListerPhoto(SecondYear-SecondSemester).jpg" data-full-src="assets/DeansListerPhoto(SecondYear-SecondSemester).webp" alt="Dean&#x27;s Lister award for second year, second semester" width="2048" height="1356" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="preview-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                            </button>
+                            <figcaption>Dean&#x27;s Lister - 2nd Year Second Semester</figcaption>
+                        </figure>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <p class="contact-label">Get in Touch</p>
-                <h2 class="contact-title">Let's work<br>together</h2>
-                <div class="contact-actions">
-                    <a id="contact-email-text" href="mailto:reginaldcano@gmail.com" class="contact-email">reginaldcano@gmail.com</a>
-                    <span class="copy">
-                        <button type="button" class="button button-secondary copy-button" command="--copy" commandfor="contact-email-text">
-                            <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                            <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                            <span class="copy-label">Copy Email</span>
-                        </button>
-                        <span class="copy-tip" role="status"></span>
-                    </span>
-                </div>
-                <div class="contact-links">
-                    <a href="https://github.com/Regiiix" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/reginald-cano/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://www.facebook.com/reginald224/" target="_blank" rel="noopener noreferrer">Facebook</a>
-                    <a href="assets/Resume.pdf?v=20261210" target="_blank" rel="noopener noreferrer">Resume</a>
+        <!-- Contact -->
+        <section id="contact" class="section-band section-alt contact-section">
+            <div class="container">
+                <div class="contact-content">
+                    <h2 class="contact-title">Let's work together</h2>
+                    <div class="contact-actions">
+                        <a id="contact-email-text" href="mailto:reginaldcano@gmail.com" class="contact-email">reginaldcano@gmail.com</a>
+                        <span class="copy">
+                            <button type="button" class="button button-secondary copy-button" command="--copy" commandfor="contact-email-text">
+                                <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span class="copy-label">Copy Email</span>
+                            </button>
+                            <span class="copy-tip" role="status"></span>
+                        </span>
+                    </div>
+                    <div class="contact-links">
+                        <a href="https://github.com/Regiiix" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/reginald-cano/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.facebook.com/reginald224/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="assets/Resume.pdf?v=20261210" target="_blank" rel="noopener noreferrer">Resume</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container footer-content">
             <span>&copy; <span id="year">2026</span> Reginald Cano &middot; Portfolio</span>
-            <span>Designed &amp; Built with care</span>
+            <span>Maasin City, Southern Leyte</span>
         </div>
     </footer>
+
+    <!-- Floating Glass Bottom Dock -->
+    <nav class="floating-dock" aria-label="Primary">
+        <a href="#home" class="dock-link dock-hide-mobile">Home</a>
+        <a href="#work" class="dock-link">Work</a>
+        <a href="#about" class="dock-link">About</a>
+        <a href="#skills" class="dock-link dock-hide-mobile">Skills</a>
+        <a href="#certifications" class="dock-link">Credentials</a>
+        <a href="#contact" class="dock-link">Contact</a>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button type="button" class="dock-cmd" data-open-palette aria-label="Open quick command palette (Ctrl+K)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <kbd>Ctrl K</kbd>
+        </button>
+    </nav>
+
+    <!-- Instant Command Palette Dialog -->
+    <dialog id="command-palette" class="cmd-dialog" closedby="any" aria-labelledby="cmd-title">
+        <div class="cmd-surface">
+            <h1 id="cmd-title" class="sr-only">Quick Command Palette</h1>
+            <div class="cmd-header">
+                <svg class="cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="cmd-input" type="text" class="cmd-input" autocomplete="off" spellcheck="false" placeholder="Jump to project, credential, or action..." aria-label="Search commands" aria-controls="cmd-results" autofocus>
+                <form method="dialog">
+                    <button type="submit" class="cmd-esc" aria-label="Close command palette">Esc</button>
+                </form>
+            </div>
+            <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Available commands"></div>
+            <div class="cmd-footer">
+                <span>&uarr;&darr; Navigate</span>
+                <span>&crarr; Open</span>
+                <span>Esc Close</span>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Image preview dialog -->
     <dialog id="image-modal" class="modal" closedby="any" aria-labelledby="image-modal-title">
         <figure class="modal-content">
             <button type="button" class="modal-close" aria-label="Close image preview" autofocus>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m6 6 12 12M18 6 6 18"/>
                 </svg>
             </button>
             <div class="modal-stage">
                 <button type="button" class="modal-nav modal-prev" aria-label="Previous image" hidden>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m15 18-6-6 6-6"/>
                     </svg>
                 </button>
                 <img id="lightbox-img" alt="" hidden>
                 <button type="button" class="modal-nav modal-next" aria-label="Next image" hidden>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m9 18 6-6-6-6"/>
                     </svg>
                 </button>
@@ -744,12 +811,12 @@
         <div class="case-study-surface">
             <div class="case-study-header">
                 <div>
-                    <p class="case-study-eyebrow">Capstone Case Study &middot; Apr &ndash; Dec 2026</p>
+                    <p class="case-study-meta">Capstone Case Study &middot; Apr &ndash; Dec 2026</p>
                     <h1 id="wattwatch-cs-title" class="case-study-title">WattWatch &mdash; IoT Appliance Energy Monitor</h1>
                 </div>
                 <form method="dialog">
                     <button type="submit" class="case-study-close" aria-label="Close case study" autofocus>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 6 12 12M18 6 6 18"/>
                         </svg>
                     </button>
@@ -794,13 +861,6 @@
         </div>
     </dialog>
 
-    <script src="js/main.js?v=20261210-ui11" defer></script>
-
-    <!-- Back to Top Button -->
-    <button type="button" class="back-to-top" aria-label="Back to top">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 15l-6-6-6 6"/>
-        </svg>
-    </button>
+    <script src="js/main.js?v=20261210-obsidian2" defer></script>
 </body>
 </html>
