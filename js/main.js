@@ -70,19 +70,39 @@ if (navToggle && navLinks) {
 // Highlight the section currently being read.
 const navItems = document.querySelectorAll('.nav-links a');
 const sections = document.querySelectorAll('section[id]');
+const setActiveNavSection = (sectionId) => {
+    navItems.forEach(link => {
+        const active = link.getAttribute('href') === '#' + sectionId;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    });
+};
+
 const activeSectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            navItems.forEach(link => {
-                const active = link.getAttribute('href') === '#' + entry.target.id;
-                link.classList.toggle('active', active);
-                if (active) link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-            });
+            setActiveNavSection(entry.target.id);
         }
     });
 }, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
 sections.forEach(section => activeSectionObserver.observe(section));
+
+// Ensure Contact activates cleanly when scrolled to the bottom on tall viewports.
+const lastSection = sections[sections.length - 1];
+if (lastSection) {
+    let scrollEdgeTicking = false;
+    window.addEventListener('scroll', () => {
+        if (scrollEdgeTicking) return;
+        scrollEdgeTicking = true;
+        requestAnimationFrame(() => {
+            scrollEdgeTicking = false;
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+                setActiveNavSection(lastSection.id);
+            }
+        });
+    }, { passive: true });
+}
 
 // Keep the hero readable immediately; use only the existing scroll reveals.
 const revealElements = document.querySelectorAll(
@@ -114,19 +134,49 @@ motionPreference.addEventListener('change', event => {
 const imageDialog = document.getElementById('image-modal');
 const modalImage = document.getElementById('lightbox-img');
 const modalTitle = document.getElementById('image-modal-title');
+const modalCounter = document.getElementById('image-modal-counter');
 const modalClose = imageDialog?.querySelector('.modal-close');
+const modalPrev = imageDialog?.querySelector('.modal-prev');
+const modalNext = imageDialog?.querySelector('.modal-next');
 let imageTrigger = null;
+let activeGallery = [];
+let activeGalleryIndex = -1;
 
 if (imageDialog && modalImage && modalTitle && modalClose) {
-    const openPreviewModal = (previewButton, triggerElement = previewButton) => {
-        const image = previewButton.querySelector('img');
+    const renderPreviewSlide = (previewButton) => {
+        const image = previewButton?.querySelector('img');
         if (!image) return;
-        imageTrigger = triggerElement;
-        modalImage.src = image.currentSrc || image.src;
+        const fullSrc = image.dataset.fullSrc || image.currentSrc || image.src;
+        modalImage.src = fullSrc;
         modalImage.alt = image.alt;
         modalImage.hidden = false;
         const caption = previewButton.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
         modalTitle.textContent = caption || image.alt || 'Image preview';
+
+        const hasMultiple = activeGallery.length > 1;
+        if (modalPrev) modalPrev.hidden = !hasMultiple;
+        if (modalNext) modalNext.hidden = !hasMultiple;
+        if (modalCounter) {
+            modalCounter.hidden = !hasMultiple;
+            modalCounter.textContent = hasMultiple ? `${activeGalleryIndex + 1} / ${activeGallery.length}` : '';
+        }
+    };
+
+    const stepPreviewSlide = (delta) => {
+        if (activeGallery.length < 2) return;
+        activeGalleryIndex = (activeGalleryIndex + delta + activeGallery.length) % activeGallery.length;
+        renderPreviewSlide(activeGallery[activeGalleryIndex]);
+    };
+
+    const openPreviewModal = (previewButton, triggerElement = previewButton) => {
+        if (!previewButton?.querySelector('img')) return;
+        imageTrigger = triggerElement;
+        const group = previewButton.dataset.gallery;
+        activeGallery = group
+            ? Array.from(document.querySelectorAll(`.image-preview[data-gallery="${group}"]`))
+            : [previewButton];
+        activeGalleryIndex = Math.max(0, activeGallery.indexOf(previewButton));
+        renderPreviewSlide(previewButton);
         imageDialog.showModal();
         modalClose.focus({ preventScroll: true });
     };
@@ -142,31 +192,58 @@ if (imageDialog && modalImage && modalTitle && modalClose) {
         });
     });
 
+    modalPrev?.addEventListener('click', () => stepPreviewSlide(-1));
+    modalNext?.addEventListener('click', () => stepPreviewSlide(1));
     modalClose.addEventListener('click', () => imageDialog.close());
 
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-        const isOutsideDialog = (event, dialog) => {
-            const rect = dialog.getBoundingClientRect();
-            return event.clientX < rect.left || event.clientX > rect.right ||
-                   event.clientY < rect.top || event.clientY > rect.bottom;
-        };
-        let pressedOutside = false;
-        imageDialog.addEventListener('pointerdown', event => {
-            pressedOutside = isOutsideDialog(event, imageDialog);
-        });
-        imageDialog.addEventListener('pointerup', event => {
-            if (pressedOutside && isOutsideDialog(event, imageDialog)) {
-                imageDialog.close();
-            }
-            pressedOutside = false;
-        });
-    }
+    document.addEventListener('keydown', event => {
+        if (!imageDialog.open || activeGallery.length < 2) return;
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            stepPreviewSlide(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            stepPreviewSlide(1);
+        }
+    });
 
     imageDialog.addEventListener('close', () => {
         modalImage.hidden = true;
         modalImage.removeAttribute('src');
+        activeGallery = [];
+        activeGalleryIndex = -1;
         imageTrigger?.focus({ preventScroll: true });
         imageTrigger = null;
+    });
+}
+
+// Progressive fallback for browsers missing Invoker Commands or dialog closedby="any".
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    document.querySelectorAll('[data-open-dialog]').forEach(button => {
+        button.addEventListener('click', () => {
+            const dialog = document.getElementById(button.getAttribute('data-open-dialog'));
+            dialog?.showModal();
+        });
+    });
+}
+
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutsideDialog = (event, dialog) => {
+        const rect = dialog.getBoundingClientRect();
+        return event.clientX < rect.left || event.clientX > rect.right ||
+               event.clientY < rect.top || event.clientY > rect.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', event => {
+            pressedOutside = isOutsideDialog(event, dialog);
+        });
+        dialog.addEventListener('pointerup', event => {
+            if (pressedOutside && isOutsideDialog(event, dialog)) {
+                dialog.close();
+            }
+            pressedOutside = false;
+        });
     });
 }
 
